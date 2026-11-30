@@ -87,11 +87,11 @@
                 <div id="login-form-fields" class="space-y-3">
                     <div>
                         <label for="login-user" class="block text-xs font-medium text-gray-300 mb-1" data-i18n="usernameLabel">Username</label>
-                        <input type="text" id="login-user" autocomplete="username" placeholder="Enter your username (e.g. master)" class="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <input type="text" id="login-user" autocomplete="username" placeholder="Enter your username" class="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500">
                     </div>
                     <div>
                         <label for="login-pass" class="block text-xs font-medium text-gray-300 mb-1" data-i18n="passwordLabel">Password / PIN</label>
-                        <input type="password" id="login-pass" autocomplete="current-password" onkeypress="if(event.key==='Enter') handleAuthentication()" placeholder="Enter your password or PIN (e.g. 123)" class="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500">
+                        <input type="password" id="login-pass" autocomplete="current-password" onkeypress="if(event.key==='Enter') handleAuthentication()" placeholder="Enter your password or PIN" class="w-full px-4 py-2.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500">
                     </div>
                 </div>
 
@@ -115,7 +115,7 @@
                 </button>
 
                 <div class="pt-1 border-t border-gray-800/80 flex items-center justify-between text-[11px] text-gray-400">
-                    <span id="auth-switch-prompt">Default Master: <strong class="text-cyan-300">master / 123</strong></span>
+                    <span id="auth-switch-prompt">New player? <button type="button" onclick="switchAuthTab('register')" class="text-purple-400 hover:text-purple-300 font-bold underline">Register here</button></span>
                     <button type="button" onclick="openDriveSyncModal()" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center">
                         <i class="fa-brands fa-google-drive mr-1"></i> <span data-i18n="sheetSync">Sheet &amp; Code Vault</span>
                     </button>
@@ -2999,7 +2999,7 @@
                 const offeredCard = offerCardIdx >= 0 ? partnerHand[offerCardIdx] : generateSuiteCard('bohnanza');
                 bState.pendingTrade = { mIdx, marketCard: mCard, partnerIdx, offerCardIdx, offeredCard };
                 renderCardSuiteHUD();
-                showToast(`🤝 ${getPlayerLabel(partnerIdx + 1)} offers [${offeredCard.suit}] for [${mCard.suit}]!`);
+                showToast(`🤝 ${getPlayerLabel(partnerIdx + 1)} offers [${offeredCard.suit}] — Traded beans plant immediately!`);
                 return;
             }
 
@@ -3139,7 +3139,7 @@
 
                 if (bState.pendingTrade) {
                     const tr = bState.pendingTrade;
-                    document.getElementById('card-suite-hand').innerHTML = `<div class="col-span-2 p-2.5 rounded-xl bg-amber-950/90 border border-amber-400 space-y-1.5"><div class="text-[10px] font-extrabold text-amber-300">🤝 Offer from ${getPlayerLabel(tr.partnerIdx + 1)}:</div><div class="text-[10px] text-white">Give <strong>${tr.marketCard.suit}</strong> ⇄ Get <strong>${tr.offeredCard.suit}</strong></div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="respondToBohnanzaTrade('accept')" class="py-1 rounded bg-emerald-500 text-gray-950 font-extrabold text-[9px]">✓ Accept</button><button type="button" onclick="respondToBohnanzaTrade('gift')" class="py-1 rounded bg-purple-600/40 text-purple-200 font-bold text-[9px]">🎁 Gift</button><button type="button" onclick="respondToBohnanzaTrade('decline')" class="py-1 rounded bg-gray-800 text-gray-300 font-bold text-[9px]">✕ Decline</button></div></div>`;
+                    document.getElementById('card-suite-hand').innerHTML = `<div class="col-span-2 p-2.5 rounded-xl bg-amber-950/90 border border-amber-400 space-y-1.5"><div class="text-[10px] font-extrabold text-amber-300">🤝 Offer from ${getPlayerLabel(tr.partnerIdx + 1)}:</div><div class="text-[10px] text-white">Give <strong>${tr.marketCard.suit}</strong> ⇄ Get <strong>${tr.offeredCard.suit}</strong></div><div class="text-[9px] text-emerald-300 font-semibold">Official Rule: Traded beans never enter your hand—both plant immediately into Bean Fields!</div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="respondToBohnanzaTrade('accept')" class="py-1 rounded bg-emerald-500 text-gray-950 font-extrabold text-[9px]">✓ Accept &amp; Plant</button><button type="button" onclick="respondToBohnanzaTrade('gift')" class="py-1 rounded bg-purple-600/40 text-purple-200 font-bold text-[9px]">🎁 Gift</button><button type="button" onclick="respondToBohnanzaTrade('decline')" class="py-1 rounded bg-gray-800 text-gray-300 font-bold text-[9px]">✕ Decline</button></div></div>`;
                     document.getElementById('card-suite-actions').innerHTML = '';
                 } else if (bState.phase === 'market_flip') {
                     document.getElementById('card-suite-hand').innerHTML = bState.marketCards.map((mc, mIdx) => `<div class="col-span-2 p-2 rounded-xl bg-gray-900 border border-cyan-400/50 space-y-1"><div class="text-[10px] font-extrabold text-white">Market #${mIdx + 1}: ${mc.suit}</div><div class="flex flex-wrap gap-1"><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 0)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-bold">F1</button><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 1)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-bold">F2</button>${bState.thirdFieldUnlocked[pIdx] ? `<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 2)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-bold">F3</button>` : ''}<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, -1)" class="px-1.5 py-0.5 rounded bg-amber-500 text-gray-950 text-[9px] font-extrabold">🤝 Trade</button></div></div>`).join('');
@@ -3302,7 +3302,78 @@
         function initSquadroGame() {}
         function initKataminoGame() {}
         function initMenschGame() {}
-        function initSkribblGame() {}
+        function initSkribblGame() {
+            const langSel = document.getElementById('skribbl-word-lang');
+            const diffSel = document.getElementById('skribbl-word-diff');
+            if (langSel) skribblState.lang = langSel.value || currentLang || 'en';
+            if (diffSel) skribblState.difficulty = diffSel.value || 'medium';
+            nextSkribblRound();
+        }
+        function setupSkribblCanvasEvents() {
+            const canvas = document.getElementById('skribbl-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let lastPos = null;
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: ((clientX - rect.left) / rect.width) * canvas.width,
+                    y: ((clientY - rect.top) / rect.height) * canvas.height
+                };
+            };
+            const startDraw = (e) => { skribblState.drawing = true; lastPos = getPos(e); };
+            const moveDraw = (e) => {
+                if (!skribblState.drawing || !lastPos) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.strokeStyle = document.getElementById('skribbl-color')?.value || '#22d3ee';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(lastPos.x, lastPos.y);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                lastPos = pos;
+            };
+            const endDraw = () => { skribblState.drawing = false; lastPos = null; };
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+        function clearSkribblCanvas() {
+            const canvas = document.getElementById('skribbl-canvas');
+            if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+        function nextSkribblRound() {
+            clearSkribblCanvas();
+            skribblState.currentWord = pickRandomWordFromDatabase(skribblState);
+            const masked = skribblState.currentWord.split('').map((ch, idx) => idx === 0 ? ch : '_').join(' ');
+            const disp = document.getElementById('skribbl-word-display');
+            if (disp) disp.innerText = masked;
+            document.getElementById('turn-status').innerText = `Skribbl 3D (${skribblState.lang.toUpperCase()}) — ${getPlayerLabel(currentPlayer)} Drawing!`;
+        }
+        function submitSkribblGuess() {
+            const inp = document.getElementById('skribbl-guess-input');
+            const guess = (inp?.value || '').trim().toUpperCase();
+            if (!guess) return;
+            inp.value = '';
+            recordMove(`Skribbl guess: "${guess}"`);
+            if (guess === skribblState.currentWord) {
+                scores[`p${currentPlayer}`]++;
+                updateScoreDisplay();
+                recordVictoryInHitList(getPlayerLabel(currentPlayer), 'skribbl', 1);
+                addChatSystemMessage(`Correct! "${skribblState.currentWord}" was guessed!`);
+                nextTurnPlayer();
+                nextSkribblRound();
+            } else {
+                addChatSystemMessage(`Guess "${guess}" — not quite!`);
+            }
+        }
         function initHangmanGame() {}
 
         function showPostGameModal(title, subtitle) {

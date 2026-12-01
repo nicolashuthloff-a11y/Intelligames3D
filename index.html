@@ -633,31 +633,31 @@
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
                     <button type="button" onclick="startLocalMediaCall(true)" class="py-1.5 bg-rose-600 text-white font-bold rounded-lg text-[10px]">Video</button>
-                    <button type="button" onclick="startLocalMediaCall(false)" class="py-1.5 bg-cyan-500/20 text-cyan-300 font-bold rounded-lg text-[10px]">Audio</button>
-                    <button type="button" onclick="toggleCallMic()" class="py-1.5 bg-gray-800 text-gray-200 font-semibold rounded-lg text-[10px]"><span id="label-toggle-mic">Mute</span></button>
-                    <button type="button" onclick="endMediaCall()" class="py-1.5 bg-gray-900 text-rose-400 font-bold rounded-lg text-[10px]">End</button>
+        <!-- PLAYER CHAT DRAWER (WITH WHOLE APP / THIS GAME TABS & EMBEDDED AUDIO / VIDEO CALL) -->
+        <div id="chat-window" class="fixed bottom-14 right-4 z-50 w-72 sm:w-80 max-w-[calc(100vw-2rem)] glass-panel rounded-2xl shadow-2xl border border-cyan-500/40 flex flex-col hidden interactive overflow-hidden">
+            <div class="p-2.5 bg-gray-900/95 border-b border-gray-800 space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-bold text-cyan-400 truncate"><i class="fa-solid fa-comments mr-1"></i> Player Chat</span>
+                    <div class="flex items-center space-x-1 shrink-0">
+                        <button type="button" onclick="startChatAudioVideoCall(false)" title="Start Voice Call" class="px-2 py-0.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold flex items-center gap-1 transition">
+                            <i class="fa-solid fa-phone"></i><span>Audio</span>
+                        </button>
+                        <button type="button" onclick="startChatAudioVideoCall(true)" title="Start Video Call" class="px-2 py-0.5 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 text-rose-300 text-[10px] font-bold flex items-center gap-1 transition">
+                            <i class="fa-solid fa-video"></i><span>Video</span>
+                        </button>
+                        <button type="button" onclick="toggleChatWindow()" class="text-gray-400 hover:text-white text-xs pl-1"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-1 p-0.5 bg-gray-950 rounded-lg border border-gray-800 text-[10px]">
+                    <button type="button" id="chat-scope-global" onclick="switchChatScope('global')" class="py-1 rounded font-bold bg-cyan-500 text-gray-950 transition">
+                        Lobby / App Chat
+                    </button>
+                    <button type="button" id="chat-scope-game" onclick="switchChatScope('game')" class="py-1 rounded font-semibold text-gray-400 hover:text-white transition">
+                        This Game Only
+                    </button>
                 </div>
             </div>
-        </div>
-
-        <!-- MOVE HISTORY DRAWER -->
-        <div id="move-history-window" class="fixed bottom-14 right-4 w-72 sm:w-80 max-w-full glass-panel rounded-2xl shadow-2xl border border-purple-500/30 flex flex-col hidden interactive z-40 overflow-hidden">
-            <div class="p-3 bg-gray-900/80 border-b border-gray-800 flex items-center justify-between">
-                <span class="text-xs font-bold text-purple-400"><i class="fa-solid fa-list-ol mr-1.5"></i> Match Move History</span>
-                <button onclick="toggleMoveHistoryWindow()" class="text-gray-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="move-history-list" class="p-3 h-48 overflow-y-auto space-y-1.5 text-xs text-gray-300 flex flex-col">
-                <div class="text-gray-500 italic text-[11px]">No moves recorded yet.</div>
-            </div>
-        </div>
-
-        <!-- PLAYER CHAT DRAWER -->
-        <div id="chat-window" class="fixed bottom-14 right-4 z-50 w-72 sm:w-80 max-w-[calc(100vw-2rem)] glass-panel rounded-2xl shadow-2xl border border-cyan-500/40 flex flex-col hidden interactive overflow-hidden">
-            <div class="p-3 bg-gray-900/95 border-b border-gray-800 flex items-center justify-between">
-                <span class="text-xs font-bold text-cyan-400"><i class="fa-solid fa-comments mr-1.5"></i> Player Chat</span>
-                <button type="button" onclick="toggleChatWindow()" class="text-gray-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="chat-messages" class="p-3 h-48 overflow-y-auto space-y-1.5 text-xs text-gray-300 flex flex-col"></div>
+            <div id="chat-messages" class="p-3 h-44 overflow-y-auto space-y-1.5 text-xs text-gray-300 flex flex-col"></div>
             <div class="p-2 bg-gray-950/95 border-t border-gray-800 flex space-x-1.5">
                 <input type="text" id="chat-input" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage();}" placeholder="Type message..." class="flex-1 px-2.5 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400">
                 <button type="button" onclick="sendChatMessage()" class="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-extrabold rounded-xl text-xs">Send</button>
@@ -853,6 +853,8 @@
         let isPassDeviceScreenOpen = false;
         let scores = { p1: 0, p2: 0, p3: 0, p4: 0 };
         let chatMessages = [];
+        let gameChatMessages = {};
+        let chatScope = 'global';
         let moveHistory = [];
         let undoStack = [];
         let currentLang = 'en';
@@ -1415,6 +1417,12 @@
             const willOpen = el.classList.contains('hidden');
             closeAllFloatingDrawers(willOpen ? 'video-call-drawer' : '');
             el.classList.toggle('hidden', !willOpen);
+        }
+        async function startChatAudioVideoCall(withVideo = true) {
+            closeAllFloatingDrawers('video-call-drawer');
+            document.getElementById('video-call-drawer')?.classList.remove('hidden');
+            document.getElementById('call-active-dot')?.classList.remove('hidden');
+            await startLocalMediaCall(withVideo);
         }
         async function startLocalMediaCall(withVideo = true) {
             if (!navigator.mediaDevices?.getUserMedia) { showToast('Camera/mic requires HTTPS.'); return; }
@@ -2924,11 +2932,38 @@
             if (typeof BroadcastChannel === 'undefined') return;
             try {
                 realtimeChannel = new BroadcastChannel('intelligames_3d_chat_channel');
-                realtimeChannel.onmessage = (ev) => { if (ev.data?.type === 'chat_sync') loadChatHistory(); };
+                realtimeChannel.onmessage = (ev) => {
+                    if (ev.data?.type === 'chat_sync') loadChatHistory();
+                    else if (ev.data?.type === 'chat_clear') { chatMessages = []; gameChatMessages = {}; renderChatMessages(); }
+                };
             } catch (e) {}
         }
+        function switchChatScope(scope) {
+            chatScope = scope === 'game' ? 'game' : 'global';
+            const gBtn = document.getElementById('chat-scope-global');
+            const mBtn = document.getElementById('chat-scope-game');
+            if (gBtn && mBtn) {
+                gBtn.className = chatScope === 'global' ? 'py-1 rounded font-bold bg-cyan-500 text-gray-950 transition' : 'py-1 rounded font-semibold text-gray-400 hover:text-white transition';
+                mBtn.className = chatScope === 'game' ? 'py-1 rounded font-bold bg-purple-500 text-white transition' : 'py-1 rounded font-semibold text-gray-400 hover:text-white transition';
+            }
+            renderChatMessages();
+        }
         function loadChatHistory() {
-            try { chatMessages = JSON.parse(localStorage.getItem('intelligames_chat_history') || '[]'); if (!Array.isArray(chatMessages)) chatMessages = []; renderChatMessages(); } catch (e) { chatMessages = []; }
+            try {
+                chatMessages = JSON.parse(localStorage.getItem('intelligames_chat_history') || '[]');
+                if (!Array.isArray(chatMessages)) chatMessages = [];
+                gameChatMessages = JSON.parse(localStorage.getItem('intelligames_game_chat_history') || '{}');
+                if (!gameChatMessages || typeof gameChatMessages !== 'object') gameChatMessages = {};
+                renderChatMessages();
+            } catch (e) { chatMessages = []; gameChatMessages = {}; }
+        }
+        function clearAllChatHistoryOnLogout() {
+            chatMessages = [];
+            gameChatMessages = {};
+            localStorage.removeItem('intelligames_chat_history');
+            localStorage.removeItem('intelligames_game_chat_history');
+            if (realtimeChannel) { try { realtimeChannel.postMessage({ type: 'chat_clear' }); } catch (e) {} }
+            renderChatMessages();
         }
         function sendChatMessage() {
             const inp = document.getElementById('chat-input');
@@ -2937,9 +2972,18 @@
             if (!text) return;
             inp.value = '';
             const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            chatMessages.push({ sender: currentUser || 'Player', text, time: stamp });
-            if (chatMessages.length > 80) chatMessages.shift();
-            localStorage.setItem('intelligames_chat_history', JSON.stringify(chatMessages));
+            const entry = { sender: currentUser || 'Player', text, time: stamp };
+            if (chatScope === 'game') {
+                const gKey = activeGame || 'quarto';
+                if (!Array.isArray(gameChatMessages[gKey])) gameChatMessages[gKey] = [];
+                gameChatMessages[gKey].push(entry);
+                if (gameChatMessages[gKey].length > 80) gameChatMessages[gKey].shift();
+                localStorage.setItem('intelligames_game_chat_history', JSON.stringify(gameChatMessages));
+            } else {
+                chatMessages.push(entry);
+                if (chatMessages.length > 80) chatMessages.shift();
+                localStorage.setItem('intelligames_chat_history', JSON.stringify(chatMessages));
+            }
             if (realtimeChannel) { try { realtimeChannel.postMessage({ type: 'chat_sync' }); } catch (e) {} }
             renderChatMessages();
             inp.focus();
@@ -2947,8 +2991,12 @@
         function renderChatMessages() {
             const box = document.getElementById('chat-messages');
             if (!box) return;
-            if (chatMessages.length === 0) { box.innerHTML = `<div class="text-gray-500 italic text-[11px]">No messages yet. Say hello!</div>`; return; }
-            box.innerHTML = chatMessages.map(m => `<div class="bg-gray-900/95 px-2.5 py-1.5 rounded-lg border border-gray-800 text-[11px] break-words"><div class="flex items-center justify-between gap-1"><strong class="text-cyan-400">${m.sender || 'Player'}</strong><span class="text-[9px] text-gray-500">${m.time || ''}</span></div><div class="text-gray-200 mt-0.5">${m.text}</div></div>`).join('');
+            const list = chatScope === 'game' ? (gameChatMessages[activeGame || 'quarto'] || []) : chatMessages;
+            if (list.length === 0) {
+                box.innerHTML = `<div class="text-gray-500 italic text-[11px]">${chatScope === 'game' ? `No messages yet in ${titlesMapForStatus(activeGame)}.` : 'No lobby messages yet. Say hello!'}</div>`;
+                return;
+            }
+            box.innerHTML = list.map(m => `<div class="bg-gray-900/95 px-2.5 py-1.5 rounded-lg border border-gray-800 text-[11px] break-words"><div class="flex items-center justify-between gap-1"><strong class="${chatScope === 'game' ? 'text-purple-400' : 'text-cyan-400'}">${m.sender || 'Player'}</strong><span class="text-[9px] text-gray-500">${m.time || ''}</span></div><div class="text-gray-200 mt-0.5">${m.text}</div></div>`).join('');
             box.scrollTop = box.scrollHeight;
         }
 
@@ -3053,7 +3101,10 @@
             try { const saved = JSON.parse(localStorage.getItem('intelligames_active_session') || 'null'); if (saved?.username) completeLogin(saved.username, saved.role || 'player'); } catch (e) {}
         }
         function logoutUser() {
+            clearAllChatHistoryOnLogout();
+            endMediaCall();
             localStorage.removeItem('intelligames_active_session'); currentUser = null; currentUserRole = 'player';
+            document.getElementById('chat-window')?.classList.add('hidden');
             document.getElementById('game-lobby-modal').classList.add('hidden');
             document.getElementById('game-setup-modal').classList.add('hidden');
             document.getElementById('pass-device-privacy-modal')?.classList.add('hidden');

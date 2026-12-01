@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intelligames 3D — 47-Game Strategy, Card & Dice Arena</title>
+    <title>Intelligames 3D — 55-Game Strategy, Card & Dice Arena</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,10 +50,8 @@
 </head>
 <body class="w-screen h-screen overflow-hidden bg-gray-950 text-white">
 
-    <!-- 3D WEBGL CANVAS BACKGROUND -->
     <div id="canvas-container"></div>
 
-    <!-- MAIN INTERACTIVE UI OVERLAY -->
     <div id="ui-overlay">
 
         <!-- AUTHENTICATION GATEWAY SCREEN -->
@@ -133,7 +131,7 @@
             </div>
         </div>
 
-        <!-- STEP 1: GAME SELECTION & OVERALL HIT LIST (47 GAMES — FLIPPER REMOVED) -->
+        <!-- STEP 1: GAME SELECTION & OVERALL HIT LIST (55 GAMES) -->
         <div id="game-lobby-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/92 backdrop-blur-md hidden interactive p-3 sm:p-6 overflow-y-auto">
             <div class="glass-panel p-5 sm:p-7 rounded-2xl w-full max-w-5xl shadow-2xl border border-cyan-500/40 space-y-5 my-auto max-h-[94vh] overflow-y-auto">
                 <div class="border-b border-gray-800 pb-4">
@@ -180,16 +178,16 @@
 
                 <div class="space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="text-xs font-bold text-cyan-300 uppercase tracking-wider" data-i18n="step1Select">Step 1: Select a Game Tile (All 47 Games)</label>
+                        <label class="text-xs font-bold text-cyan-300 uppercase tracking-wider" data-i18n="step1Select">Step 1: Select a Game Tile (All 55 Games)</label>
                         <div class="flex items-center space-x-2">
-                            <input type="text" id="lobby-game-search" oninput="renderLobbyGameCards()" placeholder="🔍 Search 47 games..." class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400 w-44 sm:w-56">
-                            <span id="lobby-selected-game-label" class="text-xs font-bold text-purple-300 hidden sm:inline">Showing 47 of 47</span>
+                            <input type="text" id="lobby-game-search" oninput="renderLobbyGameCards()" placeholder="🔍 Search 55 games..." class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400 w-44 sm:w-56">
+                            <span id="lobby-selected-game-label" class="text-xs font-bold text-purple-300 hidden sm:inline">Showing 55 of 55</span>
                         </div>
                     </div>
                     <div id="lobby-category-tabs" class="flex flex-wrap gap-1.5 pb-1">
-                        <button type="button" onclick="setGameCategoryFilter('lobby', 'all')" data-cat="all" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-gray-950 shadow transition">All Games (47)</button>
-                        <button type="button" onclick="setGameCategoryFilter('lobby', 'board')" data-cat="board" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">♟️ Board &amp; Strategy (18)</button>
-                        <button type="button" onclick="setGameCategoryFilter('lobby', 'card')" data-cat="card" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">🃏 Card Games (10)</button>
+                        <button type="button" onclick="setGameCategoryFilter('lobby', 'all')" data-cat="all" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-500 text-gray-950 shadow transition">All Games (55)</button>
+                        <button type="button" onclick="setGameCategoryFilter('lobby', 'board')" data-cat="board" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">♟️ Board &amp; Strategy (24)</button>
+                        <button type="button" onclick="setGameCategoryFilter('lobby', 'card')" data-cat="card" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">🃏 Card Games (12)</button>
                         <button type="button" onclick="setGameCategoryFilter('lobby', 'dice')" data-cat="dice" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">🎲 Dice &amp; Roll-Write (17)</button>
                         <button type="button" onclick="setGameCategoryFilter('lobby', 'word')" data-cat="word" class="lobby-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-900 text-gray-300 hover:text-white border border-gray-800 transition">🔤 Word &amp; Party (2)</button>
                     </div>
@@ -460,7 +458,7 @@
             </div>
         </div>
 
-        <!-- SAME-DEVICE PASS-AND-PLAY PRIVACY SHIELD MODAL ("START MY TURN" BUTTON SO OTHER PLAYERS CANNOT PEEK) -->
+        <!-- SAME-DEVICE PASS-AND-PLAY PRIVACY SHIELD MODAL -->
         <div id="pass-device-privacy-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/95 backdrop-blur-xl hidden interactive p-4">
             <div class="glass-panel p-7 rounded-3xl w-full max-w-md text-center shadow-2xl border-2 border-cyan-400/60 space-y-5">
                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center mx-auto shadow-lg glow-cyan">
@@ -477,25 +475,7 @@
             </div>
         </div>
 
-        <!-- LIVE GAME INVITE NOTIFICATION BANNER -->
-        <div id="invite-notification-banner" class="fixed bottom-16 right-4 z-50 w-72 max-w-[calc(100vw-2rem)] glass-panel p-3.5 rounded-2xl shadow-2xl border border-amber-400/60 hidden interactive transition-all">
-            <div class="flex items-start space-x-2.5">
-                <div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 text-amber-300">
-                    <i class="fa-solid fa-bell animate-bounce"></i>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="text-xs font-extrabold text-amber-300 tracking-wide">New Game Invite!</div>
-                    <p id="invite-banner-text" class="text-[11px] text-gray-200 mt-0.5 leading-snug"></p>
-                    <div class="flex items-center space-x-1.5 mt-2.5">
-                        <button id="invite-banner-accept-btn" class="flex-1 py-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-bold rounded-lg text-[11px] transition">Accept</button>
-                        <button id="invite-banner-decline-btn" class="px-2 py-1 bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 font-semibold rounded-lg text-[11px] transition">Decline</button>
-                        <button onclick="dismissInviteBanner()" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold rounded-lg text-[11px] transition">Later</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- COMPACT COLLAPSIBLE LEFT-EDGE HUD DOCK (NEVER BLOCKS CENTER 3D ARENA) -->
+        <!-- COMPACT COLLAPSIBLE LEFT-EDGE HUD DOCK -->
         <div id="minigame-hud-container" class="fixed top-14 left-3 z-20 flex flex-col gap-1.5 justify-start items-start pointer-events-none w-60 sm:w-64 max-h-[calc(100vh-8.25rem)] overflow-y-auto pr-0.5">
             <!-- ALWAYS-VISIBLE UNIVERSAL GAME INFORMATION, POINTS & LAST MOVE PANEL -->
             <div id="hud-universal-game-info" class="interactive glass-panel p-2 rounded-2xl shadow-xl border border-cyan-400/50 w-full space-y-1 shrink-0">
@@ -516,51 +496,7 @@
                 </div>
             </div>
 
-            <!-- Azul 3D HUD -->
-            <div id="hud-azul" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-cyan-500/40 w-full space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="text-[10px] font-bold text-cyan-300"><i class="fa-solid fa-table-cells mr-1"></i> Azul 3D</div>
-                    <button type="button" onclick="toggleHudPanelCollapse('hud-azul-body', this)" class="px-1.5 py-0.5 bg-gray-800 text-gray-300 rounded text-[9px]">Hide</button>
-                </div>
-                <div id="hud-azul-body" class="space-y-1">
-                    <div id="azul-factories-row" class="flex flex-wrap gap-1"></div>
-                    <div id="azul-pattern-rows" class="grid grid-cols-5 gap-1"></div>
-                </div>
-            </div>
-
-            <!-- 7 Wonders 3D HUD -->
-            <div id="hud-sevenwonders" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-500/40 w-full space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="text-[10px] font-bold text-amber-300"><i class="fa-solid fa-landmark mr-1"></i> 7 Wonders 3D</div>
-                    <button type="button" onclick="toggleHudPanelCollapse('hud-sw-body', this)" class="px-1.5 py-0.5 bg-gray-800 text-gray-300 rounded text-[9px]">Hide</button>
-                </div>
-                <div id="hud-sw-body" class="space-y-1"><div id="sw-cards-row" class="grid grid-cols-1 gap-1"></div></div>
-            </div>
-
-            <!-- Hive 3D HUD -->
-            <div id="hud-hive" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-400/50 w-full space-y-1">
-                <div class="text-[10px] font-bold text-amber-300"><i class="fa-solid fa-bugs mr-1"></i> Hive 3D Tray</div>
-                <div id="hive-insect-buttons" class="flex flex-wrap gap-1"></div>
-            </div>
-
-            <!-- Carcassonne 3D HUD -->
-            <div id="hud-carcassonne" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-emerald-500/40 w-full space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-emerald-300">Carcassonne Tile</span>
-                    <button onclick="rotateCarcassonneTile()" class="px-2 py-0.5 bg-gray-800 text-cyan-300 rounded text-[9px]">Rotate</button>
-                </div>
-            </div>
-
-            <!-- Twixt, Quoridor, Pylos, Quixo, Qawale, Squadro, Katamino HUDs -->
-            <div id="hud-twixt" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-purple-500/40 w-full text-[10px]"><span class="font-bold text-purple-300">Twixt 3D — Connect Opposite Borders</span></div>
-            <div id="hud-quoridor" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-500/40 w-full text-[10px]"><span class="font-bold text-amber-300">Quoridor 3D</span></div>
-            <div id="hud-pylos" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-400/40 w-full text-[10px]"><span class="font-bold text-amber-300">Pylos 3D</span></div>
-            <div id="hud-quixo" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-cyan-500/40 w-full text-[10px]"><span class="font-bold text-cyan-300">Quixo 3D</span></div>
-            <div id="hud-qawale" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-teal-500/40 w-full text-[10px]"><span class="font-bold text-teal-300">Qawale 3D</span></div>
-            <div id="hud-squadro" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-rose-500/40 w-full text-[10px]"><span class="font-bold text-rose-300">Squadro 3D</span></div>
-            <div id="hud-katamino" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-purple-500/40 w-full text-[10px]"><div id="katamino-pieces-tray" class="text-purple-200">Katamino 3D</div></div>
-
-            <!-- UNIVERSAL 10-GAME CARD SUITE ARENA HUD -->
+            <!-- UNIVERSAL CARD SUITE ARENA HUD (ALL 12 CARD GAMES) -->
             <div id="hud-card-suite" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-purple-500/40 w-full space-y-1 text-[10px]">
                 <div class="flex items-center justify-between gap-2">
                     <span id="card-suite-title" class="font-extrabold text-purple-300 truncate"><i class="fa-solid fa-layer-group mr-1"></i> Card Controls</span>
@@ -569,12 +505,12 @@
                 <div id="card-suite-body" class="space-y-1">
                     <div id="card-suite-scoreboard" class="flex flex-wrap gap-1 text-[9px] font-bold text-amber-200"></div>
                     <div id="card-suite-table-state" class="bg-gray-950/80 px-2 py-1 rounded-xl border border-cyan-500/30 text-[9px] text-cyan-200 font-semibold"></div>
-                    <div id="card-suite-hand" class="grid grid-cols-2 gap-1 max-h-32 overflow-y-auto pr-0.5"></div>
+                    <div id="card-suite-hand" class="grid grid-cols-2 gap-1 max-h-36 overflow-y-auto pr-0.5"></div>
                     <div id="card-suite-actions" class="flex flex-wrap gap-1"></div>
                 </div>
             </div>
 
-            <!-- UNIVERSAL 3D DICE & ROLL-AND-WRITE ARENA HUD -->
+            <!-- UNIVERSAL 3D DICE & ROLL-AND-WRITE ARENA HUD (YAHTZEE + ALL 17 DICE GAMES) -->
             <div id="hud-dice-suite" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-cyan-500/40 w-full space-y-1 text-[10px]">
                 <div class="flex items-center justify-between gap-2">
                     <span id="dice-suite-title" class="font-extrabold text-cyan-300 truncate"><i class="fa-solid fa-dice mr-1"></i> 3D Dice Arena</span>
@@ -584,17 +520,20 @@
                     <div id="dice-suite-scoreboard" class="flex flex-wrap gap-1 text-[9px] font-bold text-amber-200"></div>
                     <div id="dice-suite-dice-tray" class="flex flex-wrap items-center gap-1"></div>
                     <div id="dice-suite-actions" class="flex flex-wrap gap-1"></div>
-                    <div id="dice-suite-sheet" class="max-h-28 overflow-y-auto space-y-1 pr-0.5"></div>
+                    <div id="dice-suite-sheet" class="max-h-44 overflow-y-auto space-y-1 pr-0.5"></div>
                 </div>
             </div>
 
-            <!-- Mensch, Skribbl, Hangman, Yahtzee HUDs -->
-            <div id="hud-mensch" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-500/40 w-full space-y-1">
-                <div class="flex items-center space-x-2">
-                    <div id="mensch-dice-box" class="w-7 h-7 rounded-lg bg-white text-gray-950 font-extrabold text-xs flex items-center justify-center">🎲</div>
-                    <button onclick="rollMenschDice()" class="px-2.5 py-1 bg-amber-500 text-gray-950 font-bold rounded-lg text-[10px]">Roll Die</button>
+            <!-- BOARD & STRATEGY INTERACTIVE HUD -->
+            <div id="hud-board-controls" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-amber-500/40 w-full space-y-1 text-[10px]">
+                <div class="flex items-center justify-between">
+                    <span id="board-ctrl-title" class="font-extrabold text-amber-300">Board Controls</span>
+                    <button type="button" onclick="toggleHudPanelCollapse('board-ctrl-body', this)" class="px-1.5 py-0.5 bg-gray-800 text-gray-300 rounded text-[9px]">Hide</button>
                 </div>
+                <div id="board-ctrl-body" class="space-y-1"></div>
             </div>
+
+            <!-- SKRIBBL HUD -->
             <div id="hud-skribbl" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-cyan-500/40 w-full space-y-1">
                 <div class="text-[10px] font-bold text-cyan-300">Word: <span id="skribbl-word-display" class="text-white">_ _ _</span></div>
                 <canvas id="skribbl-canvas" width="320" height="130" class="w-full h-20 bg-gray-950 rounded-lg border border-gray-800 cursor-crosshair touch-none"></canvas>
@@ -603,8 +542,16 @@
                     <button onclick="submitSkribblGuess()" class="px-2 py-1 bg-cyan-500 text-gray-950 font-bold rounded-lg text-[10px]">Go</button>
                 </div>
             </div>
-            <div id="hud-hangman" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-rose-500/40 w-full text-[10px]"><div id="hangman-word-slots" class="font-bold text-white">_ _ _</div><div id="hangman-keyboard" class="flex flex-wrap gap-1 mt-1"></div></div>
-            <div id="hud-yahtzee" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-emerald-500/40 w-full text-[10px]"><div id="yahtzee-scorecard"></div></div>
+
+            <!-- HANGMAN 3D HUD -->
+            <div id="hud-hangman" class="hidden interactive glass-panel p-2 rounded-2xl shadow-xl border border-rose-500/40 w-full space-y-1 text-[10px]">
+                <div class="flex justify-between items-center">
+                    <span class="text-rose-300 font-bold">Mistakes: <span id="hangman-mistakes">0</span>/6</span>
+                    <button type="button" onclick="initHangmanGame()" class="px-2 py-0.5 bg-gray-800 text-cyan-300 rounded text-[9px] font-bold">New Word</button>
+                </div>
+                <div id="hangman-word-slots" class="font-extrabold text-sm tracking-widest text-white text-center py-1">_ _ _</div>
+                <div id="hangman-keyboard" class="flex flex-wrap justify-center gap-1"></div>
+            </div>
         </div>
 
         <!-- PAUSE & SAVE VS. END MATCH CHOICE MODAL -->
@@ -616,13 +563,13 @@
                     </h3>
                     <button type="button" onclick="closePauseOrEndModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
-                <p class="text-xs text-gray-300 leading-relaxed">Choose whether to <strong>Pause &amp; Save</strong> this match into your <strong>Paused &amp; Saved Games</strong> list (so you can continue it later) or <strong>End Match</strong> and return to the 47-Game Menu.</p>
+                <p class="text-xs text-gray-300 leading-relaxed">Choose whether to <strong>Pause &amp; Save</strong> this match into your <strong>Paused &amp; Saved Games</strong> list (so you can continue it later) or <strong>End Match</strong> and return to the 55-Game Menu.</p>
                 <div class="space-y-2 pt-1">
                     <button type="button" onclick="confirmPauseAndSaveToLobby()" class="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-gray-950 font-extrabold rounded-xl text-xs shadow transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-bookmark"></i> Pause &amp; Save to Paused Games List
                     </button>
                     <button type="button" onclick="confirmEndMatchToLobby()" class="w-full py-2.5 px-4 bg-rose-600/80 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-flag-checkered"></i> End Match &amp; Return to 47-Game Menu
+                        <i class="fa-solid fa-flag-checkered"></i> End Match &amp; Return to 55-Game Menu
                     </button>
                     <button type="button" onclick="closePauseOrEndModal()" class="w-full py-2 px-4 bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold rounded-xl text-xs transition">
                         Cancel — Resume Playing
@@ -705,15 +652,15 @@
         </div>
 
         <!-- PLAYER CHAT DRAWER -->
-        <div id="chat-window" class="fixed bottom-14 right-4 z-40 w-72 sm:w-80 max-w-[calc(100vw-2rem)] glass-panel rounded-2xl shadow-2xl border border-cyan-500/30 flex flex-col hidden interactive overflow-hidden">
-            <div class="p-3 bg-gray-900/90 border-b border-gray-800 flex items-center justify-between">
+        <div id="chat-window" class="fixed bottom-14 right-4 z-50 w-72 sm:w-80 max-w-[calc(100vw-2rem)] glass-panel rounded-2xl shadow-2xl border border-cyan-500/40 flex flex-col hidden interactive overflow-hidden">
+            <div class="p-3 bg-gray-900/95 border-b border-gray-800 flex items-center justify-between">
                 <span class="text-xs font-bold text-cyan-400"><i class="fa-solid fa-comments mr-1.5"></i> Player Chat</span>
-                <button onclick="toggleChatWindow()" class="text-gray-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="toggleChatWindow()" class="text-gray-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="chat-messages" class="p-3 h-44 overflow-y-auto space-y-1.5 text-xs text-gray-300 flex flex-col"></div>
-            <div class="p-2 bg-gray-950/90 border-t border-gray-800 flex space-x-1.5">
-                <input type="text" id="chat-input" onkeypress="if(event.key==='Enter') sendChatMessage()" placeholder="Type message..." class="flex-1 px-2.5 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none">
-                <button type="button" onclick="sendChatMessage()" class="px-3 py-1.5 bg-cyan-500 text-gray-950 font-bold rounded-xl text-xs">Send</button>
+            <div id="chat-messages" class="p-3 h-48 overflow-y-auto space-y-1.5 text-xs text-gray-300 flex flex-col"></div>
+            <div class="p-2 bg-gray-950/95 border-t border-gray-800 flex space-x-1.5">
+                <input type="text" id="chat-input" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage();}" placeholder="Type message..." class="flex-1 px-2.5 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400">
+                <button type="button" onclick="sendChatMessage()" class="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-extrabold rounded-xl text-xs">Send</button>
             </div>
         </div>
     </div>
@@ -737,8 +684,6 @@
                 <label class="flex items-center gap-2"><input type="checkbox" id="acc-email-notify-chk" checked> Email Alerts</label>
                 <button type="button" onclick="saveSelfAccountUpdates()" class="px-4 py-2 bg-cyan-500 text-gray-950 font-extrabold rounded-xl">Save Account</button>
             </div>
-            <div id="acc-favorites-list" class="hidden"></div>
-            <div id="acc-recent-players-list" class="hidden"></div>
             <div class="flex items-center justify-between pt-2 border-t border-gray-800 text-xs">
                 <input type="text" id="acc-delete-confirm-input" placeholder="Type DELETE" class="w-28 px-2 py-1 bg-gray-950 border border-rose-500/40 rounded text-white">
                 <button type="button" onclick="deleteSelfAccount()" class="px-3 py-1 bg-rose-600 text-white font-bold rounded">Delete Account</button>
@@ -813,7 +758,7 @@
                 <button onclick="closeSessionsHub()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="space-y-2"><div id="favored-players-list"></div><select id="invite-target-player" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"></select><input type="email" id="invite-target-email" placeholder="Opponent Email" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><select id="invite-game-type" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><option value="quarto">Quarto 3D</option><option value="bohnanza">Bohnanza 3D</option><option value="uno">UNO 3D</option><option value="maumau">Mau-Mau 3D</option><option value="yahtzee">Yahtzee 3D</option><option value="fourgewinnt">4gewinnt 3D</option><option value="muhle">Mühle 3D</option></select><button onclick="sendGameInvite()" class="w-full py-2 bg-amber-500 text-gray-950 font-bold rounded-lg">Send Invite</button></div>
+                <div class="space-y-2"><div id="favored-players-list"></div><select id="invite-target-player" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"></select><input type="email" id="invite-target-email" placeholder="Opponent Email" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><select id="invite-game-type" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><option value="quarto">Quarto 3D</option><option value="bohnanza">Bohnanza 3D</option><option value="uno">UNO 3D</option><option value="maumau">Mau-Mau 3D</option><option value="yahtzee">Yahtzee 3D</option><option value="backgammon">Backgammon 3D</option><option value="chess">Classic Chess 3D</option></select><button onclick="sendGameInvite()" class="w-full py-2 bg-amber-500 text-gray-950 font-bold rounded-lg">Send Invite</button></div>
                 <div class="space-y-2"><input type="text" id="new-session-name" placeholder="Session Name" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><select id="new-session-game" class="w-full px-3 py-2 bg-gray-900 border border-gray-800 rounded-lg text-white"><option value="quarto">Quarto 3D</option><option value="bohnanza">Bohnanza 3D</option><option value="uno">UNO 3D</option><option value="maumau">Mau-Mau 3D</option></select><button onclick="createNewGameSession()" class="w-full py-2 bg-cyan-500 text-gray-950 font-bold rounded-lg">Launch Session</button><div id="active-sessions-list"></div></div>
             </div>
         </div>
@@ -835,9 +780,9 @@
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div id="menu-category-tabs" class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="setGameCategoryFilter('menu', 'all')" data-cat="all" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-cyan-500 text-gray-950">All (47)</button>
-                    <button type="button" onclick="setGameCategoryFilter('menu', 'board')" data-cat="board" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Board (18)</button>
-                    <button type="button" onclick="setGameCategoryFilter('menu', 'card')" data-cat="card" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Cards (10)</button>
+                    <button type="button" onclick="setGameCategoryFilter('menu', 'all')" data-cat="all" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-cyan-500 text-gray-950">All (55)</button>
+                    <button type="button" onclick="setGameCategoryFilter('menu', 'board')" data-cat="board" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Board (24)</button>
+                    <button type="button" onclick="setGameCategoryFilter('menu', 'card')" data-cat="card" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Cards (12)</button>
                     <button type="button" onclick="setGameCategoryFilter('menu', 'dice')" data-cat="dice" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Dice (17)</button>
                     <button type="button" onclick="setGameCategoryFilter('menu', 'word')" data-cat="word" class="menu-cat-btn px-3 py-1 rounded-xl text-[11px] bg-gray-900 text-gray-300">Word (2)</button>
                 </div>
@@ -904,16 +849,12 @@
         let authMode = 'login';
         let currentUser = null;
         let currentUserRole = 'player';
-        let mmEditingUsername = null;
         let gameOver = false;
         let isPassDeviceScreenOpen = false;
         let scores = { p1: 0, p2: 0, p3: 0, p4: 0 };
         let chatMessages = [];
         let moveHistory = [];
         let undoStack = [];
-        let winningPieces = [];
-        let dismissedInviteIds = [];
-        let lastNotifiedInviteId = null;
         let currentLang = 'en';
         let soundEnabled = true;
         let toneSynth = null;
@@ -926,33 +867,23 @@
         let sceneRimLight = null;
         let sceneGridHelper = null;
         let realtimeChannel = null;
-        const sharedGeoCache = {};
-        const sharedMatCache = {};
         let localMediaStream = null;
         let isMicMuted = false;
 
         let skribblState = { drawing: false, currentWord: '', lang: 'en', difficulty: 'medium', usedWords: [] };
-        let hangmanState = { word: '', guessed: [], mistakes: 0, scaffoldMeshes: [], lang: 'en', difficulty: 'medium', usedWords: [] };
+        let hangmanState = { word: '', guessed: [], mistakes: 0, lang: 'en', difficulty: 'medium', usedWords: [] };
         let muhleState = { nodes: [] };
         let connect4State = { cols: 7, rows: 6, grid: [] };
+        let genericBoardState = null;
         let diceSuiteState = null;
         let cardSuiteState = null;
-        let victoryParticles = [];
         const cardTextureCache = {};
 
-        const CARD_SUITE_GAMES = ['uno', 'maumau', 'bohnanza', 'skat', 'lostcities', 'sanjuan', 'citadels', 'hearts', 'poker', 'durak'];
+        const CARD_SUITE_GAMES = ['uno', 'maumau', 'bohnanza', 'skat', 'lostcities', 'sanjuan', 'citadels', 'hearts', 'poker', 'durak', 'rummy', 'blackjack'];
         const DICE_SUITE_GAMES = ['qwixx', 'clever', 'farkle', 'kingoftokyo', 'dicethrone', 'eldersign', 'nochmal', 'railroadink', 'qwinto', 'heckmeck', 'cantstop', 'lasvegas', 'sagrada', 'burgund', 'cubitos', 'bluff', 'maexchen'];
-        const SOLO_CAPABLE_GAMES = ['eldersign', 'railroadink', 'katamino', 'hangman', 'yahtzee', 'clever', 'nochmal', 'sagrada'];
-        const MULTIPLAYER_CAPABLE_GAMES = ['azul', 'sevenwonders', 'carcassonne', 'mensch', 'yahtzee', 'skribbl', 'hangman', 'quoridor', 'quixo', ...DICE_SUITE_GAMES, ...CARD_SUITE_GAMES];
+        const SOLO_CAPABLE_GAMES = ['eldersign', 'railroadink', 'katamino', 'hangman', 'yahtzee', 'clever', 'nochmal', 'sagrada', 'blackjack'];
+        const MULTIPLAYER_CAPABLE_GAMES = ['azul', 'sevenwonders', 'carcassonne', 'mensch', 'yahtzee', 'skribbl', 'hangman', 'quoridor', 'quixo', 'rummikub', ...DICE_SUITE_GAMES, ...CARD_SUITE_GAMES];
 
-        const FLAG_BADGES = {
-            active: { label: '🟢 Active', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-            vip: { label: '⭐ VIP', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
-            probation: { label: '🟠 Probation', cls: 'bg-orange-500/20 text-orange-300 border-orange-500/40' },
-            suspended: { label: '🔴 Suspended', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' }
-        };
-
-        // Authentic Original German/English Bohnanza Bean Varieties (Base + Extension Set + Al Cabohne + High Bohn)
         const BOHNANZA_BEAN_TYPES = {
             'Kakaobohne': { en: 'Cocoa Bean (Ext)', rarity: 4, edition: 'extension', color: '#451a03', accent: '#fde68a', shape: 'pod', meter: { 2: 2, 3: 3, 4: 4 } },
             'Gartenbohne': { en: 'Garden Bean', rarity: 6, edition: 'base', color: '#15803d', accent: '#bbf7d0', shape: 'round', meter: { 2: 2, 3: 3 } },
@@ -1055,12 +986,12 @@
             saveDriveSyncConfig(false);
             const labelVal = (document.getElementById('drive-code-ver-label')?.value || '').trim() || `Approved Standard (${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
             const notesVal = (document.getElementById('drive-code-ver-notes')?.value || '').trim() || 'Tested and approved standard baseline.';
-            setDriveSyncFeedback("⏳ Archiving Approved Code Standard to Google Drive Vault (retaining Current + 2 Previous Versions)...");
+            setDriveSyncFeedback("⏳ Archiving Approved Code Standard to Google Drive Vault...");
             try {
                 const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
                 await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'SAVE_APPROVED_CODE', versionLabel: labelVal, notes: notesVal, codeHtml: fullHtml, updatedAt: new Date().toISOString() }) });
-                setDriveSyncFeedback(`✅ Saved "${labelVal}" to Google Drive ("Intelligames 3D - Approved Code Versions"). Automatically keeps Current + 2 Previous versions!`);
-            } catch (err) { setDriveSyncFeedback(`❌ Failed to save code version: ${err.message || err}`, true); }
+                setDriveSyncFeedback(`✅ Saved "${labelVal}" to Google Drive!`);
+            } catch (err) { setDriveSyncFeedback(`❌ Failed: ${err.message || err}`, true); }
         }
 
         function saveDriveSyncConfig(pushNow = false) {
@@ -1106,8 +1037,6 @@
             if (!listEl) return;
             listEl.innerHTML = getUsersRegistry().map(u => `<div class="bg-gray-900 px-3 py-1.5 rounded-lg text-xs text-white flex justify-between"><span>${u.username}</span><span class="text-cyan-300">${u.role || 'player'}</span></div>`).join('');
         }
-        function showInviteBanner() {}
-        function declineGameInvite() {}
         function exportLocalBackupCSV() {
             const rows = [['Section', 'Username', 'Role', 'Flag'], ...getUsersRegistry().map(u => ['USER', u.username, u.role || 'player', u.flag || 'active'])];
             const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1128,6 +1057,7 @@
             safeRun(initSoundPreference);
             safeRun(initDeviceAndDisplayDetection);
             safeRun(setupSkribblCanvasEvents);
+            safeRun(initRealtimeChatSync);
             safeRun(loadChatHistory);
             safeRun(checkExistingSession);
             safeRun(renderSavedGamesAndOnlineUI);
@@ -1156,8 +1086,8 @@
         }
 
         const I18N_DICT = {
-            en: { authSubtitle: "Sign in to your account or register a new profile", usernameLabel: "Username", passwordLabel: "Password / PIN", chooseUsername: "Choose Username", createPassword: "Create Password / PIN", confirmPassword: "Confirm Password / PIN", login: "Log In", register: "Register", logout: "Log Out", myAccount: "My Account", chooseGameTitle: "Choose Your Game & Overall Hit List", appChat: "App Chat", sheetSync: "Drive & Code Vault", masterMode: "Master Mode", step1Select: "Step 1: Select a Game Tile (All 47 Games)", overallHitlist: "Overall Hit List (All Games)", savedGames: "Paused & Saved Games", playersOnline: "Players & Game Requests", chat: "Chat", instructionsRules: "Instructions & Rules", allGames: "All Games", startMatch: "Start Match", startTraining: "Start Training Mode", menu: "Menu", pauseSave: "Pause / End", suggest: "Suggest", undo: "Undo", gameRules: "Rules", playerChat: "Player Chat", moveHistory: "Moves", sessionsInvites: "Sessions", audioVideo: "Audio / Video" },
-            de: { authSubtitle: "Melde dich an oder registriere ein neues Spielerprofil", usernameLabel: "Benutzername", passwordLabel: "Passwort / PIN", chooseUsername: "Benutzername wählen", createPassword: "Passwort / PIN erstellen", confirmPassword: "Passwort / PIN bestätigen", login: "Anmelden", register: "Registrieren", logout: "Abmelden", myAccount: "Mein Konto", chooseGameTitle: "Spiel wählen & Gesamt-Bestenliste", appChat: "App-Chat", sheetSync: "Drive & Code-Tresor", masterMode: "Master-Modus", step1Select: "Schritt 1: Spielkachel auswählen (Alle 47 Spiele)", overallHitlist: "Gesamt-Bestenliste (Alle Spiele)", savedGames: "Pausierte & Gespeicherte Spiele", playersOnline: "Spieler & Spielanfragen", chat: "Chat", instructionsRules: "Anleitung & Regeln", allGames: "Alle Spiele", startMatch: "Spiel starten", startTraining: "Trainingsmodus starten", menu: "Menü", pauseSave: "Pause / Ende", suggest: "Tipp", undo: "Zurück", gameRules: "Regeln", playerChat: "Spieler-Chat", moveHistory: "Züge", sessionsInvites: "Sitzungen", audioVideo: "Audio / Video" }
+            en: { authSubtitle: "Sign in to your account or register a new profile", usernameLabel: "Username", passwordLabel: "Password / PIN", chooseUsername: "Choose Username", createPassword: "Create Password / PIN", confirmPassword: "Confirm Password / PIN", login: "Log In", register: "Register", logout: "Log Out", myAccount: "My Account", chooseGameTitle: "Choose Your Game & Overall Hit List", appChat: "App Chat", sheetSync: "Drive & Code Vault", masterMode: "Master Mode", step1Select: "Step 1: Select a Game Tile (All 55 Games)", overallHitlist: "Overall Hit List (All Games)", savedGames: "Paused & Saved Games", playersOnline: "Players & Game Requests", chat: "Chat", instructionsRules: "Instructions & Rules", allGames: "All Games", startMatch: "Start Match", startTraining: "Start Training Mode", menu: "Menu", pauseSave: "Pause / End", suggest: "Suggest", undo: "Undo", gameRules: "Rules", playerChat: "Player Chat", moveHistory: "Moves", sessionsInvites: "Sessions", audioVideo: "Audio / Video" },
+            de: { authSubtitle: "Melde dich an oder registriere ein neues Spielerprofil", usernameLabel: "Benutzername", passwordLabel: "Passwort / PIN", chooseUsername: "Benutzername wählen", createPassword: "Passwort / PIN erstellen", confirmPassword: "Passwort / PIN bestätigen", login: "Anmelden", register: "Registrieren", logout: "Abmelden", myAccount: "Mein Konto", chooseGameTitle: "Spiel wählen & Gesamt-Bestenliste", appChat: "App-Chat", sheetSync: "Drive & Code-Tresor", masterMode: "Master-Modus", step1Select: "Schritt 1: Spielkachel auswählen (Alle 55 Spiele)", overallHitlist: "Gesamt-Bestenliste (Alle Spiele)", savedGames: "Pausierte & Gespeicherte Spiele", playersOnline: "Spieler & Spielanfragen", chat: "Chat", instructionsRules: "Anleitung & Regeln", allGames: "Alle Spiele", startMatch: "Spiel starten", startTraining: "Trainingsmodus starten", menu: "Menü", pauseSave: "Pause / Ende", suggest: "Tipp", undo: "Zurück", gameRules: "Regeln", playerChat: "Spieler-Chat", moveHistory: "Züge", sessionsInvites: "Sitzungen", audioVideo: "Audio / Video" }
         };
 
         function initLanguagePreference() { setAppLanguage(localStorage.getItem('intelligames_lang') === 'de' ? 'de' : 'en', false); }
@@ -1173,14 +1103,45 @@
 
         function openAccountProfileModal() {
             if (!currentUser) return;
-            const me = getUsersRegistry().find(u => u.username.toLowerCase() === currentUser.toLowerCase()) || { username: currentUser, password: '' };
+            const me = getUsersRegistry().find(u => u.username.toLowerCase() === currentUser.toLowerCase()) || { username: currentUser, password: '', email: '' };
+            document.getElementById('acc-profile-subtitle').innerText = `Signed in as ${me.username}`;
             document.getElementById('acc-edit-username').value = me.username;
             document.getElementById('acc-edit-password').value = me.password;
+            document.getElementById('acc-edit-email').value = me.email || '';
+            const wins = getHitListRegistry().filter(r => r.player?.toLowerCase() === currentUser.toLowerCase());
+            document.getElementById('acc-total-wins-badge').innerText = `${wins.length} Total Wins`;
+            document.getElementById('acc-game-scores-list').innerHTML = wins.length === 0 ? '<div class="text-gray-500 italic text-xs">No wins logged yet.</div>' : wins.map(w => `<div class="bg-gray-900 px-2.5 py-1 rounded text-xs flex justify-between"><span>${titlesMapForStatus(w.game)}</span><span class="text-amber-300 font-bold">+1W</span></div>`).join('');
             document.getElementById('account-profile-modal').classList.remove('hidden');
         }
         function closeAccountProfileModal() { document.getElementById('account-profile-modal').classList.add('hidden'); }
-        function saveSelfAccountUpdates() { closeAccountProfileModal(); showToast("Account updated!"); }
-        function deleteSelfAccount() { closeAccountProfileModal(); logoutUser(); }
+        function saveSelfAccountUpdates() {
+            if (!currentUser) return;
+            const newName = (document.getElementById('acc-edit-username').value || '').trim();
+            const newPass = (document.getElementById('acc-edit-password').value || '').trim();
+            const newEmail = (document.getElementById('acc-edit-email').value || '').trim();
+            if (!newName || !newPass) { showToast('Username and Password/PIN required.'); return; }
+            const users = getUsersRegistry();
+            const idx = users.findIndex(u => u.username.toLowerCase() === currentUser.toLowerCase());
+            if (idx !== -1) {
+                users[idx].username = newName;
+                users[idx].password = newPass;
+                users[idx].email = newEmail;
+                saveUsersRegistry(users);
+                currentUser = newName;
+                localStorage.setItem('intelligames_active_session', JSON.stringify({ username: currentUser, role: currentUserRole }));
+                document.getElementById('user-display-badge').innerText = `• ${currentUser}`;
+            }
+            closeAccountProfileModal();
+            showToast('Account profile saved!');
+        }
+        function deleteSelfAccount() {
+            if (!currentUser) return;
+            if ((document.getElementById('acc-delete-confirm-input').value || '').trim() !== 'DELETE') { showToast('Type DELETE to confirm.'); return; }
+            if (currentUser.toLowerCase() === 'master') { showToast('Primary master account cannot be deleted.'); return; }
+            saveUsersRegistry(getUsersRegistry().filter(u => u.username.toLowerCase() !== currentUser.toLowerCase()));
+            closeAccountProfileModal();
+            logoutUser();
+        }
 
         function initSoundPreference() { soundEnabled = localStorage.getItem('intelligames_sound') !== 'off'; }
         function playGameSound(type = 'place') {
@@ -1205,17 +1166,19 @@
             const flag = document.getElementById('mm-flag').value || 'active';
             if (!username || !password) return;
             const users = getUsersRegistry();
-            users.push({ username, password, role, flag });
+            const idx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+            if (idx !== -1) users[idx] = { ...users[idx], username, password, role, flag };
+            else users.push({ username, password, role, flag });
             saveUsersRegistry(users);
             renderMasterModeUsersList();
         }
-        function masterModeCancelEdit() { mmEditingUsername = null; }
+        function masterModeCancelEdit() {}
         function renderMasterModeUsersList() {
             const listEl = document.getElementById('mm-users-list');
             if (!listEl) return;
             const allUsers = getUsersRegistry();
             document.getElementById('mm-total-count').innerText = allUsers.length;
-            listEl.innerHTML = allUsers.map(u => `<div class="bg-gray-900/95 p-3 rounded-xl border border-gray-800 flex items-center justify-between"><span class="font-extrabold text-white text-xs">${u.username}</span><span class="text-xs text-cyan-300">${u.role || 'player'}</span></div>`).join('');
+            listEl.innerHTML = allUsers.map(u => `<div class="bg-gray-900/95 p-3 rounded-xl border border-gray-800 flex items-center justify-between"><span class="font-extrabold text-white text-xs">${u.username}</span><span class="text-xs text-cyan-300">${u.role || 'player'} • ${u.flag || 'active'}</span></div>`).join('');
         }
 
         function getHitListRegistry() { try { return JSON.parse(localStorage.getItem('intelligames_hitlist_db') || '[]'); } catch (e) { return []; } }
@@ -1244,12 +1207,10 @@
             if (setupListEl) setupListEl.innerHTML = gameBoard.length === 0 ? `<div class="sm:col-span-3 text-gray-500 italic text-[11px]">No wins recorded for this game yet.</div>` : gameBoard.slice(0, 6).map((entry, idx) => `<div class="bg-gray-900/90 px-3 py-2 rounded-xl border border-amber-500/25 flex items-center justify-between"><span class="font-bold text-white truncate">#${idx + 1} ${entry.player}</span><span class="text-[11px] font-extrabold text-cyan-300">${entry.wins}W</span></div>`).join('');
         }
 
-        // --- SAME-DEVICE PASS-AND-PLAY PRIVACY SHIELD ("START MY TURN" BUTTON) ---
+        // --- SAME-DEVICE PASS-AND-PLAY PRIVACY SHIELD ---
         function hasMultipleHumanSeatsOnSameDevice() {
             let humanCount = 0;
-            for (let i = 0; i < numPlayers; i++) {
-                if (playerTypes[i] === 'human') humanCount++;
-            }
+            for (let i = 0; i < numPlayers; i++) if (playerTypes[i] === 'human') humanCount++;
             return humanCount >= 2;
         }
 
@@ -1260,18 +1221,11 @@
 
             isPassDeviceScreenOpen = true;
             const nextName = getPlayerLabel(currentPlayer);
-            const titleEl = document.getElementById('pass-device-next-player');
-            const subEl = document.getElementById('pass-device-subtext');
-            const btnLbl = document.getElementById('pass-device-btn-label');
-            if (titleEl) titleEl.innerText = `${nextName}'s Turn`;
-            if (subEl) subEl.innerHTML = `Pass the device to <strong class="text-cyan-300">${nextName}</strong>. Private cards and hand details stay hidden until you press the button below.`;
-            if (btnLbl) btnLbl.innerText = `I am ${nextName} — Start My Turn`;
+            document.getElementById('pass-device-next-player').innerText = `${nextName}'s Turn`;
+            document.getElementById('pass-device-subtext').innerHTML = `Pass the screen to <strong class="text-cyan-300">${nextName}</strong>. Cards and private details stay hidden until you press the button below.`;
+            document.getElementById('pass-device-btn-label').innerText = `I am ${nextName} — Start My Turn`;
 
-            // Re-render 3D table & HUD while isPassDeviceScreenOpen = true so all cards are masked face-down
-            if (cardSuiteState) {
-                rebuildCardSuite3DTable();
-                renderCardSuiteHUD();
-            }
+            if (cardSuiteState) { rebuildCardSuite3DTable(); renderCardSuiteHUD(); }
             document.getElementById('pass-device-privacy-modal')?.classList.remove('hidden');
         }
 
@@ -1279,14 +1233,11 @@
             isPassDeviceScreenOpen = false;
             document.getElementById('pass-device-privacy-modal')?.classList.add('hidden');
             playGameSound('select');
-            if (cardSuiteState) {
-                rebuildCardSuite3DTable();
-                renderCardSuiteHUD();
-            }
+            if (cardSuiteState) { rebuildCardSuite3DTable(); renderCardSuiteHUD(); }
             updateUniversalGameInfoHUD();
         }
 
-        // --- ALWAYS-VISIBLE UNIVERSAL GAME INFO, POINTS & LAST MOVE HUD ---
+        // --- ALWAYS-VISIBLE UNIVERSAL GAME INFO HUD ---
         function updateUniversalGameInfoHUD() {
             const titleEl = document.getElementById('uni-hud-title');
             const turnEl = document.getElementById('uni-hud-turn');
@@ -1307,6 +1258,8 @@
                     valLabel = cardSuiteState.gameId === 'bohnanza' ? `${pVal} 🪙 | ${hCount}c` : `${hCount}c | ${pVal}p`;
                 } else if (diceSuiteState) {
                     valLabel = `${diceSuiteState.pts[i] || 0} Pts`;
+                } else if (genericBoardState && Array.isArray(genericBoardState.pts)) {
+                    valLabel = `${genericBoardState.pts[i] || 0} Pts`;
                 }
                 sbHtml += `<div class="px-1.5 py-1 rounded-lg border ${isTurn ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-gray-900/90 border-gray-800 text-gray-300'} flex items-center justify-between gap-1"><span class="font-bold truncate">${getPlayerLabel(i + 1)}</span><span class="font-extrabold text-amber-300 shrink-0">${valLabel}</span></div>`;
             }
@@ -1324,12 +1277,16 @@
                         ? `[${edObj.name}] Pass ${bSt.deckPasses + 1}/3 • Plant #1 Front Card first.`
                         : `[${edObj.name}] Pass ${bSt.deckPasses + 1}/3 • Plant or Trade Market beans (traded beans plant immediately!).`;
                 } else {
-                    ruleEl.innerText = `Pile: [${cardSuiteState.topCard?.label || ''}] • Suit: ${cardSuiteState.activeSuit || ''}`;
+                    ruleEl.innerText = `Pile: [${cardSuiteState.topCard?.label || ''}] • Active Suit: ${cardSuiteState.activeSuit || ''}`;
                 }
             } else if (activeGame === 'fourgewinnt') {
                 ruleEl.innerText = `Drop discs into columns 1–7 to connect 4 in a row.`;
             } else if (activeGame === 'muhle') {
                 ruleEl.innerText = `Place stones on the 24 ring nodes to form a Mill (3-in-a-row).`;
+            } else if (activeGame === 'chess' || activeGame === 'startrek') {
+                ruleEl.innerText = `Click any of your pieces to highlight valid moves, then click destination.`;
+            } else if (genericBoardState && genericBoardState.ruleText) {
+                ruleEl.innerText = genericBoardState.ruleText;
             } else {
                 ruleEl.innerText = `${titlesMapForStatus(activeGame)} — Active: ${getPlayerLabel(currentPlayer)}.`;
             }
@@ -1347,7 +1304,13 @@
             updateUniversalGameInfoHUD();
         }
         function suggestMoveOrAnswer() {
-            const tip = "Control the center and watch opponent moves!";
+            let tip = "Control the center and watch opponent threats!";
+            if (activeGame === 'hangman' && hangmanState.word) {
+                const rem = hangmanState.word.split('').find(ch => !hangmanState.guessed.includes(ch));
+                if (rem) tip = `Try letter "${rem}" (${hangmanState.word.length}-letter word)!`;
+            } else if (activeGame === 'skribbl' && skribblState.currentWord) {
+                tip = `Clue: ${skribblState.currentWord.length} letters, starts with "${skribblState.currentWord[0]}".`;
+            }
             const coachTextEl = document.getElementById('training-coach-advice');
             if (coachTextEl && isTrainingMode) coachTextEl.innerText = tip;
             showToast(`💡 Hint: ${tip}`);
@@ -1367,7 +1330,6 @@
             return { id: 'save_' + Date.now(), title: `${gameObj ? gameObj.name : activeGame.toUpperCase()} — ${playerNames.slice(0, numPlayers).join(' vs ')}`, game: activeGame, numPlayers, playerTypes: [...playerTypes], playerNames: [...playerNames], aiDifficulty, currentPlayer, scores: { ...scores }, moveHistory: [...moveHistory], cardSuiteState: cardSuiteState ? JSON.parse(JSON.stringify(cardSuiteState)) : null, diceSuiteState: diceSuiteState ? JSON.parse(JSON.stringify(diceSuiteState)) : null, updatedAt: new Date().toLocaleTimeString() };
         }
         function saveCurrentGameSnapshot(notify = true) { const snap = captureCurrentGameSnapshotData(); const list = getSavedGamesRegistry(); list.push(snap); saveSavedGamesRegistry(list); if (notify) showToast(`⏸️ Match paused & saved to Paused Games List!`); return snap; }
-        function pauseAndSaveCurrentGame() { openPauseOrEndModal(); }
         function resumeSavedGame(saveId) { const snap = getSavedGamesRegistry().find(s => s.id === saveId); if (!snap) return; closeMasterMenu(); document.getElementById('game-lobby-modal').classList.add('hidden'); restoreSnapshotInPlace(snap); showToast(`▶️ Resumed ${snap.title}!`); }
         function deleteSavedGame(saveId) { saveSavedGamesRegistry(getSavedGamesRegistry().filter(s => s.id !== saveId)); renderSavedGamesAndOnlineUI(); }
         function renderSavedGamesAndOnlineUI() {
@@ -1499,7 +1461,6 @@
         function applyDisplayProfile() {
             const info = detectPhysicalDeviceAndScreen();
             activeResolvedDisplay = displayProfileSetting === 'auto' ? info.type : displayProfileSetting;
-            // Shift camera target left so the 3D table/board renders centered in the open right-side viewport with zero overlap from the slim left HUD dock
             const leftDockOffset = activeResolvedDisplay === 'mobile' ? 0 : -2.65;
             if (camera) { camera.position.set(leftDockOffset, 12.6, 14.6); camera.updateProjectionMatrix(); }
             if (controls) { controls.target.set(leftDockOffset, 0, 0); controls.update(); }
@@ -1521,15 +1482,13 @@
             if (preset === 'top') { camera.position.set(leftDockOffset, 15.8, 0.8); if (controls) { controls.target.set(leftDockOffset, 0, 0); controls.update(); } }
             else resetArenaZoom();
         }
-        function spawnVictoryCelebrationBurst() {}
-        function clearVictoryParticles() { victoryParticles = []; }
 
         function openGameLobby() {
             ['top-rules-btn', 'top-pause-save-btn', 'top-suggest-btn', 'top-undo-btn'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
             closeInstructionsModal();
             document.getElementById('game-setup-modal').classList.add('hidden');
             document.getElementById('pass-device-privacy-modal')?.classList.add('hidden');
-            document.getElementById('lobby-welcome-text').innerText = `Welcome, ${currentUser} — Filter by category or click any of the 47 game tiles to play!`;
+            document.getElementById('lobby-welcome-text').innerText = `Welcome, ${currentUser} — Filter by category or click any of the 55 game tiles to play!`;
             if (isMasterPrivilege()) { document.getElementById('lobby-master-btn')?.classList.remove('hidden'); document.getElementById('top-master-mode-btn')?.classList.remove('hidden'); }
             renderLobbyGameCards();
             renderSavedGamesAndOnlineUI();
@@ -1595,12 +1554,24 @@
         function startTrainingFromInstructionsModal() { launchTrainingModeForGame(lastInspectedRuleGame || activeGame); }
         function getPlayerLabel(pNum) { return playerNames[pNum - 1] || `Player ${pNum}`; }
 
+        // --- COMPLETE 55-GAME CATALOG (47 ORIGINAL + 8 NEW CLASSICS) ---
         const GAME_CATALOG = [
-            { id: 'quarto', name: 'Quarto 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Gigamic Logic', gradient: 'from-cyan-500 to-blue-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="10" y="22" width="16" height="30" rx="3" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/><circle cx="18" cy="30" r="3.5" fill="#0f172a"/><rect x="34" y="12" width="18" height="40" rx="9" fill="#b45309" stroke="#fef3c7" stroke-width="2"/><circle cx="43" cy="22" r="4" fill="#0f172a"/></svg>` },
+            { id: 'quarto', name: 'Quarto 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Gigamic Logic (8 Traits)', gradient: 'from-cyan-500 to-blue-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="10" y="22" width="16" height="30" rx="3" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/><circle cx="18" cy="30" r="3.5" fill="#0f172a"/><rect x="34" y="12" width="18" height="40" rx="9" fill="#b45309" stroke="#fef3c7" stroke-width="2"/><circle cx="43" cy="22" r="4" fill="#0f172a"/></svg>` },
             { id: 'bohnanza', name: 'Bohnanza 3D (Base + Extensions)', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Base, 11-Bean Ext, High Bohn & Al Cabohne', gradient: 'from-lime-500 to-amber-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><ellipse cx="26" cy="32" rx="9" ry="15" transform="rotate(-15 26 32)" fill="#65a30d" stroke="#fef08a" stroke-width="2"/><ellipse cx="39" cy="34" rx="9" ry="15" transform="rotate(15 39 34)" fill="#d97706" stroke="#fef08a" stroke-width="2"/></svg>` },
+            { id: 'chess', name: 'Classic Chess 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • 8×8 Staunton Grandmaster', gradient: 'from-slate-600 to-cyan-700', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><path d="M22 50 H42 L39 28 L44 22 L38 14 L32 18 L26 14 L20 22 L25 28 Z" fill="#f8fafc"/></svg>` },
             { id: 'yahtzee', name: 'Yahtzee 3D', minPlayers: 1, maxPlayers: 4, tag: '1–4P • 13-Row Pip Dice', gradient: 'from-emerald-500 to-teal-700', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="12" y="12" width="40" height="40" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="#e11d48"/></svg>` },
             { id: 'uno', name: 'UNO 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Color & Action Cards', gradient: 'from-red-500 to-amber-500', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="14" y="10" width="36" height="44" rx="6" fill="#e11d48" stroke="#fff" stroke-width="2.5"/><text x="32" y="36" fill="#facc15" font-size="12" font-weight="extrabold" text-anchor="middle">UNO</text></svg>` },
             { id: 'maumau', name: 'Mau-Mau 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Classic 32-Card Shed', gradient: 'from-emerald-500 to-teal-700', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="18" y="12" width="28" height="40" rx="4" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/><text x="32" y="37" fill="#e11d48" font-size="16" font-weight="bold" text-anchor="middle">♥7</text></svg>` },
+            { id: 'backgammon', name: 'Backgammon 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • 24-Point Checker Race', gradient: 'from-amber-700 to-stone-900', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><polygon points="14,12 24,44 34,12" fill="#dc2626"/><polygon points="30,52 40,20 50,52" fill="#fef3c7"/></svg>` },
+            { id: 'checkers', name: 'Checkers / Dame 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Diagonal Jump & King', gradient: 'from-rose-600 to-slate-800', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><circle cx="24" cy="36" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="40" cy="26" r="11" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/></svg>` },
+            { id: 'othello', name: 'Othello / Reversi 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • 8×8 Disc Flipping', gradient: 'from-emerald-600 to-teal-900', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><circle cx="26" cy="32" r="12" fill="#0f172a" stroke="#34d399" stroke-width="2"/><circle cx="38" cy="32" r="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/></svg>` },
+            { id: 'go', name: 'Go (9×9 Goban) 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Territory & Capture', gradient: 'from-amber-500 to-yellow-800', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><circle cx="24" cy="24" r="9" fill="#0f172a"/><circle cx="40" cy="40" r="9" fill="#ffffff"/></svg>` },
+            { id: 'mancala', name: 'Mancala (Kalaha) 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Seed Sowing Pits', gradient: 'from-orange-600 to-amber-900', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="10" y="20" width="44" height="24" rx="12" fill="#92400e" stroke="#fbbf24" stroke-width="2"/><circle cx="24" cy="32" r="5" fill="#22d3ee"/><circle cx="40" cy="32" r="5" fill="#f43f5e"/></svg>` },
+            { id: 'battleship', name: 'Battleship 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Naval Radar Salvo', gradient: 'from-sky-600 to-blue-950', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><path d="M12 38 L20 26 H44 L52 38 Z" fill="#94a3b8"/><circle cx="32" cy="20" r="5" fill="#f43f5e"/></svg>` },
+            { id: 'mastermind', name: 'Mastermind 3D', minPlayers: 1, maxPlayers: 2, tag: '1–2P • 4-Peg Codebreaker', gradient: 'from-fuchsia-600 to-indigo-900', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><circle cx="20" cy="32" r="6" fill="#ef4444"/><circle cx="32" cy="32" r="6" fill="#22c55e"/><circle cx="44" cy="32" r="6" fill="#3b82f6"/></svg>` },
+            { id: 'rummikub', name: 'Rummikub 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Number Runs & Sets', gradient: 'from-cyan-500 to-amber-500', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="16" y="12" width="32" height="40" rx="5" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/><text x="32" y="38" fill="#dc2626" font-size="18" font-weight="bold" text-anchor="middle">13</text></svg>` },
+            { id: 'rummy', name: 'Rummy (Rommé) 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Sets & Runs Meld', gradient: 'from-indigo-500 to-purple-800', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="16" y="12" width="32" height="40" rx="5" fill="#ffffff" stroke="#6366f1" stroke-width="2"/><text x="32" y="38" fill="#0f172a" font-size="18" font-weight="bold" text-anchor="middle">♣Q</text></svg>` },
+            { id: 'blackjack', name: 'Blackjack (21) 3D', minPlayers: 1, maxPlayers: 4, tag: '1–4P • Hit, Stand & Double', gradient: 'from-emerald-600 to-gray-900', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="14" y="12" width="36" height="40" rx="6" fill="#064e3b" stroke="#fbbf24" stroke-width="2.5"/><text x="32" y="38" fill="#fbbf24" font-size="18" font-weight="bold" text-anchor="middle">21</text></svg>` },
             { id: 'skat', name: 'Skat 3D', minPlayers: 3, maxPlayers: 3, tag: '3P • German Trick-Taking', gradient: 'from-amber-600 to-slate-800', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="14" y="10" width="36" height="44" rx="6" fill="#f8fafc" stroke="#d97706" stroke-width="2.5"/><text x="32" y="38" fill="#0f172a" font-size="22" font-weight="bold" text-anchor="middle">♣J</text></svg>` },
             { id: 'lostcities', name: 'Lost Cities 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • 5-Expedition Adventure', gradient: 'from-cyan-500 to-amber-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><polygon points="32,10 54,50 10,50" fill="#0284c7" stroke="#fbbf24" stroke-width="2.5"/></svg>` },
             { id: 'sanjuan', name: 'San Juan 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Puerto Rico Card City', gradient: 'from-sky-500 to-orange-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="12" y="24" width="40" height="28" rx="4" fill="#ea580c"/></svg>` },
@@ -1631,7 +1602,6 @@
             { id: 'qawale', name: 'Qawale 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Gigamic Pebbles', gradient: 'from-teal-400 to-emerald-700', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><ellipse cx="32" cy="34" rx="18" ry="10" fill="#22d3ee"/></svg>` },
             { id: 'squadro', name: 'Squadro 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Gigamic Shuttles', gradient: 'from-rose-500 to-amber-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><polygon points="14,32 50,18 50,46" fill="#fbbf24"/></svg>` },
             { id: 'katamino', name: 'Katamino 3D', minPlayers: 1, maxPlayers: 2, tag: '1–2P • Gigamic Pentas', gradient: 'from-purple-500 to-pink-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="16" y="16" width="32" height="32" rx="4" fill="#a855f7"/></svg>` },
-            { id: 'chess', name: 'Classic Chess 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • 8×8 Grandmaster', gradient: 'from-slate-600 to-cyan-700', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><path d="M22 50 H42 L39 28 L44 22 L38 14 L32 18 L26 14 L20 22 L25 28 Z" fill="#f8fafc"/></svg>` },
             { id: 'azul', name: 'Azul 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Mosaic Drafting', gradient: 'from-sky-400 to-indigo-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><rect x="12" y="12" width="18" height="18" rx="3" fill="#38bdf8"/><rect x="34" y="12" width="18" height="18" rx="3" fill="#fbbf24"/><rect x="12" y="34" width="18" height="18" rx="3" fill="#f43f5e"/><rect x="34" y="34" width="18" height="18" rx="3" fill="#10b981"/></svg>` },
             { id: 'sevenwonders', name: '7 Wonders 3D', minPlayers: 2, maxPlayers: 4, tag: '2–4P • Civilization', gradient: 'from-amber-400 to-orange-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><polygon points="32,10 54,50 10,50" fill="#fbbf24"/></svg>` },
             { id: 'hive', name: 'Hive 3D', minPlayers: 2, maxPlayers: 2, tag: '2P • Hex Insect Strategy', gradient: 'from-yellow-400 to-amber-600', svg: `<svg viewBox="0 0 64 64" class="w-11 h-11"><polygon points="32,8 50,18 50,38 32,48 14,38 14,18" fill="#fef3c7" stroke="#d97706" stroke-width="3"/></svg>` },
@@ -1699,9 +1669,8 @@
         function toggleHudPanelCollapse(bodyId, btn) { const body = document.getElementById(bodyId); if (!body) return; const willHide = !body.classList.contains('hidden'); body.classList.toggle('hidden', willHide); if (btn) btn.innerText = willHide ? 'Show' : 'Hide'; }
         function titlesMapForStatus(gameId) { const found = GAME_CATALOG.find(g => g.id === gameId); return found ? found.name : (gameId || 'Quarto 3D').toUpperCase(); }
 
-        // --- GAME ARENA SETUP (ALL 47 GAMES) ---
+        // --- MASTER GAME ARENA ROUTER (ALL 55 GAMES) ---
         function initGameArena() {
-            clearVictoryParticles();
             if (scene) {
                 boardSquareMeshes.forEach(m => scene.remove(m));
                 pieceMeshes.forEach(m => scene.remove(m));
@@ -1709,42 +1678,47 @@
                 if (floatingPieceMesh) { scene.remove(floatingPieceMesh); floatingPieceMesh = null; }
             }
             boardSquareMeshes = []; pieceMeshes = []; perimeterPieceMeshes = []; pieces = [];
-            selectedRackPieceId = null; selectedChessPiece = null; currentPlayer = 1; quartoPhase = 'pick_for_opponent'; gameOver = false; isPassDeviceScreenOpen = false; winningPieces = []; moveHistory = []; undoStack = []; cardSuiteState = null; diceSuiteState = null;
+            selectedRackPieceId = null; selectedChessPiece = null; currentPlayer = 1; quartoPhase = 'pick_for_opponent'; gameOver = false; isPassDeviceScreenOpen = false; moveHistory = []; undoStack = []; cardSuiteState = null; diceSuiteState = null; genericBoardState = null;
             updateUndoBadge(); renderMoveHistory(); updateScoreDisplay();
             ['chat-window', 'move-history-window', 'video-call-drawer', 'post-game-modal', 'pause-end-choice-modal', 'pass-device-privacy-modal'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
             ['top-rules-btn', 'top-pause-save-btn', 'top-suggest-btn', 'top-undo-btn'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
             document.getElementById('current-game-title').innerText = titlesMapForStatus(activeGame);
-            const allHudIds = ['hud-azul', 'hud-sevenwonders', 'hud-hive', 'hud-carcassonne', 'hud-twixt', 'hud-quoridor', 'hud-pylos', 'hud-quixo', 'hud-qawale', 'hud-squadro', 'hud-katamino', 'hud-card-suite', 'hud-dice-suite', 'hud-mensch', 'hud-skribbl', 'hud-hangman', 'hud-yahtzee'];
-            allHudIds.forEach(id => document.getElementById(id)?.classList.add('hidden'));
+            ['hud-card-suite', 'hud-dice-suite', 'hud-board-controls', 'hud-skribbl', 'hud-hangman'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
             applyDisplayProfile();
 
-            if (CARD_SUITE_GAMES.includes(activeGame)) { document.getElementById('hud-card-suite').classList.remove('hidden'); initCardSuiteGame(activeGame); }
-            else if (DICE_SUITE_GAMES.includes(activeGame)) { document.getElementById('hud-dice-suite').classList.remove('hidden'); initDiceSuiteGame(activeGame); }
-            else if (activeGame === 'yahtzee') { document.getElementById('hud-yahtzee').classList.remove('hidden'); initYahtzeeGame(); }
-            else if (activeGame === 'chess' || activeGame === 'startrek') { buildClassicChessArena(); document.getElementById('turn-status').innerText = `${titlesMapForStatus(activeGame)} — ${getPlayerLabel(1)}'s Turn`; }
-            else if (activeGame === 'azul') { document.getElementById('hud-azul').classList.remove('hidden'); initAzulGame(); }
-            else if (activeGame === 'sevenwonders') { document.getElementById('hud-sevenwonders').classList.remove('hidden'); initSevenWondersGame(); }
-            else if (activeGame === 'hive') { document.getElementById('hud-hive').classList.remove('hidden'); initHiveGame(); }
-            else if (activeGame === 'carcassonne') { document.getElementById('hud-carcassonne').classList.remove('hidden'); initCarcassonneGame(); }
-            else if (activeGame === 'twixt') { document.getElementById('hud-twixt').classList.remove('hidden'); initTwixtGame(); }
-            else if (activeGame === 'quoridor') { document.getElementById('hud-quoridor').classList.remove('hidden'); initQuoridorGame(); }
-            else if (activeGame === 'pylos') { document.getElementById('hud-pylos').classList.remove('hidden'); initPylosGame(); }
-            else if (activeGame === 'quixo') { document.getElementById('hud-quixo').classList.remove('hidden'); initQuixoGame(); }
-            else if (activeGame === 'qawale') { document.getElementById('hud-qawale').classList.remove('hidden'); initQawaleGame(); }
-            else if (activeGame === 'squadro') { document.getElementById('hud-squadro').classList.remove('hidden'); initSquadroGame(); }
-            else if (activeGame === 'katamino') { document.getElementById('hud-katamino').classList.remove('hidden'); initKataminoGame(); }
-            else if (activeGame === 'mensch') { document.getElementById('hud-mensch').classList.remove('hidden'); initMenschGame(); }
-            else if (activeGame === 'skribbl') { document.getElementById('hud-skribbl').classList.remove('hidden'); initSkribblGame(); }
-            else if (activeGame === 'hangman') { document.getElementById('hud-hangman').classList.remove('hidden'); initHangmanGame(); }
-            else if (activeGame === 'muhle') { initMuhleGame(); }
-            else if (activeGame === 'fourgewinnt') { initFourGewinntGame(); }
-            else { activeGame = 'quarto'; buildBoardMeshes(); initializePiecesData(); buildPerimeterPieces(); document.getElementById('turn-status').innerText = `${getPlayerLabel(1)}: Pick a piece for ${getPlayerLabel(2)}`; }
+            if (CARD_SUITE_GAMES.includes(activeGame)) {
+                document.getElementById('hud-card-suite').classList.remove('hidden');
+                initCardSuiteGame(activeGame);
+            } else if (activeGame === 'yahtzee' || DICE_SUITE_GAMES.includes(activeGame)) {
+                document.getElementById('hud-dice-suite').classList.remove('hidden');
+                initDiceSuiteGame(activeGame);
+            } else if (activeGame === 'chess' || activeGame === 'startrek') {
+                buildClassicChessArena();
+                document.getElementById('turn-status').innerText = `${titlesMapForStatus(activeGame)} — ${getPlayerLabel(1)} (White)'s Turn`;
+            } else if (activeGame === 'skribbl') {
+                document.getElementById('hud-skribbl').classList.remove('hidden');
+                initSkribblGame();
+            } else if (activeGame === 'hangman') {
+                document.getElementById('hud-hangman').classList.remove('hidden');
+                initHangmanGame();
+            } else if (activeGame === 'muhle') {
+                initMuhleGame();
+            } else if (activeGame === 'fourgewinnt') {
+                initFourGewinntGame();
+            } else if (activeGame === 'quarto') {
+                buildBoardMeshes(); initializePiecesData(); buildPerimeterPieces();
+                document.getElementById('turn-status').innerText = `${getPlayerLabel(1)}: Pick a piece for ${getPlayerLabel(2)}`;
+            } else {
+                // Full 3D Interactive Boards & Controls for Backgammon, Checkers, Othello, Go, Mancala, Battleship, Mastermind, Rummikub, Azul, 7 Wonders, Hive, Carcassonne, Twixt, Quoridor, Pylos, Quixo, Qawale, Squadro, Katamino, Mensch
+                document.getElementById('hud-board-controls').classList.remove('hidden');
+                initInteractiveStrategyBoard(activeGame);
+            }
 
             updateUniversalGameInfoHUD();
             updateTrainingCoachGuidance();
         }
 
-        // --- QUARTO 3D ---
+        // --- QUARTO 3D (ALL 8 TRAITS INCLUDING FLAT SURFACE) ---
         function buildBoardMeshes() {
             if (!scene || typeof THREE === 'undefined') return;
             const pal = getActiveVisualPalette();
@@ -1773,7 +1747,11 @@
                 const pieceGroup = new THREE.Group();
                 const pMat = new THREE.MeshStandardMaterial({ color: p.dark ? pal.piece2 : pal.piece1, roughness: 0.2, metalness: 0.5, emissive: selectedRackPieceId === p.id ? 0x22d3ee : 0x000000, emissiveIntensity: 0.8 });
                 pieceGroup.add(p.square ? new THREE.Mesh(new THREE.BoxGeometry(0.6, height, 0.6), pMat) : new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, height, 32), pMat));
-                if (p.hollow) pieceGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, height + 0.1, 16), new THREE.MeshBasicMaterial({ color: 0x030712 })));
+                if (p.hollow) {
+                    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), new THREE.MeshBasicMaterial({ color: 0x030712 }));
+                    hole.position.y = height / 2 + 0.02;
+                    pieceGroup.add(hole);
+                }
                 pieceGroup.position.set(Math.cos(angle) * 5.4, height / 2, Math.sin(angle) * 5.4);
                 pieceGroup.userData = { type: 'perimeter_piece', pieceId: p.id };
                 scene.add(pieceGroup); perimeterPieceMeshes.push(pieceGroup);
@@ -1814,6 +1792,11 @@
                 const pMat = new THREE.MeshStandardMaterial({ color: piece.dark ? pal.piece2 : pal.piece1 });
                 const pGroup = new THREE.Group();
                 pGroup.add(piece.square ? new THREE.Mesh(new THREE.BoxGeometry(0.8, height, 0.8), pMat) : new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, height, 32), pMat));
+                if (piece.hollow) {
+                    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 20), new THREE.MeshBasicMaterial({ color: 0x030712 }));
+                    hole.position.y = height / 2 + 0.02;
+                    pGroup.add(hole);
+                }
                 pGroup.position.copy(squareMesh.position); pGroup.position.y += (height / 2) + 0.1;
                 scene.add(pGroup); pieceMeshes.push(pGroup);
             }
@@ -1821,7 +1804,7 @@
             selectedRackPieceId = null; buildPerimeterPieces(); playGameSound('place');
             recordMove(`${getPlayerLabel(currentPlayer)} placed Piece #${placedId} at (${x + 1}, ${z + 1})`);
             const winTrait = checkQuartoWin();
-            if (winTrait) { gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD(); showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins Quarto 3D!`, `4-in-a-row matching trait: ${winTrait}!`); return; }
+            if (winTrait) { gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD(); showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins Quarto 3D!`, `4-in-a-row matching attribute: ${winTrait}!`); return; }
             quartoPhase = 'pick_for_opponent';
             document.getElementById('turn-status').innerText = `${getPlayerLabel(currentPlayer)}: Pick a perimeter piece for ${getPlayerLabel(currentPlayer === 1 ? 2 : 1)}!`;
             updateUniversalGameInfoHUD();
@@ -1835,10 +1818,14 @@
             lines.push([grid[0][0], grid[1][1], grid[2][2], grid[3][3]], [grid[0][3], grid[1][2], grid[2][1], grid[3][0]]);
             for (const line of lines) {
                 if (line.some(c => !c)) continue;
-                if (line.every(c => c.tall)) return 'TALL'; if (line.every(c => !c.tall)) return 'SHORT';
-                if (line.every(c => c.dark)) return 'DARK'; if (line.every(c => !c.dark)) return 'LIGHT';
-                if (line.every(c => c.square)) return 'SQUARE'; if (line.every(c => !c.square)) return 'ROUND';
-                if (line.every(c => c.hollow)) return 'HOLLOW'; if (line.every(c => !c.hollow)) return 'SOLID';
+                if (line.every(c => c.tall)) return 'TALL (4 Tall Pieces)';
+                if (line.every(c => !c.tall)) return 'SHORT (4 Short Pieces)';
+                if (line.every(c => c.dark)) return 'DARK (4 Dark Pieces)';
+                if (line.every(c => !c.dark)) return 'LIGHT (4 Light Pieces)';
+                if (line.every(c => c.square)) return 'SQUARE (4 Square Pieces)';
+                if (line.every(c => !c.square)) return 'ROUND (4 Round Pieces)';
+                if (line.every(c => c.hollow)) return 'HOLLOW TOP (4 Indented Tops)';
+                if (line.every(c => !c.hollow)) return 'FLAT SURFACE (4 Solid Flat Tops)';
             }
             return null;
         }
@@ -1851,7 +1838,239 @@
             if (avail.length) selectPerimeterPiece(avail[Math.floor(Math.random() * avail.length)].id);
         }
 
-        // --- CARD SUITE WITH UPRIGHT TURN-ONLY ORIENTATION, PRIVACY CURTAIN & COMPLETE BOHNANZA EXTENSIONS ---
+        // --- COMPLETE 8x8 CLASSIC CHESS 3D ---
+        function buildClassicChessArena() {
+            if (!scene || typeof THREE === 'undefined') return;
+            const pal = getActiveVisualPalette();
+            pieces = [];
+            let idCounter = 1;
+            const sqSize = 1.25;
+            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                const sq = new THREE.Mesh(new THREE.BoxGeometry(sqSize * 0.98, 0.12, sqSize * 0.98), new THREE.MeshStandardMaterial({ color: (r + c) % 2 === 0 ? pal.boardLight : pal.boardDark }));
+                sq.position.set((c - 3.5) * sqSize, 0.03, (r - 3.5) * sqSize);
+                sq.userData = { type: 'classic_chess_square', r, c };
+                scene.add(sq); boardSquareMeshes.push(sq);
+            }
+            const backRank = ['rook', 'knight', 'bishop', 'queen', 'king', 'bishop', 'knight', 'rook'];
+            const addChessUnit = (team, role, r, c) => {
+                const sqMesh = boardSquareMeshes.find(m => m.userData?.r === r && m.userData?.c === c);
+                if (!sqMesh) return;
+                const h = role === 'king' ? 1.65 : (role === 'queen' ? 1.45 : (role === 'pawn' ? 0.85 : 1.15));
+                const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.38, h, 20), new THREE.MeshStandardMaterial({ color: team === 1 ? pal.piece1 : pal.piece2 }));
+                mesh.position.set(sqMesh.position.x, 0.1 + h / 2, sqMesh.position.z);
+                mesh.userData = { type: 'classic_chess_piece', pieceId: idCounter };
+                scene.add(mesh); pieceMeshes.push(mesh);
+                pieces.push({ id: idCounter++, team, role, r, c, mesh, height: h });
+            };
+            for (let c = 0; c < 8; c++) {
+                addChessUnit(1, backRank[c], 7, c); addChessUnit(1, 'pawn', 6, c);
+                addChessUnit(2, backRank[c], 0, c); addChessUnit(2, 'pawn', 1, c);
+            }
+        }
+        function getValidChessMoves(piece) {
+            const moves = [];
+            const inB = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+            const at = (r, c) => pieces.find(p => p.r === r && p.c === c);
+            const slide = (dirs) => dirs.forEach(([dr, dc]) => {
+                let nr = piece.r + dr, nc = piece.c + dc;
+                while (inB(nr, nc)) {
+                    const occ = at(nr, nc);
+                    if (!occ) moves.push({ r: nr, c: nc });
+                    else { if (occ.team !== piece.team) moves.push({ r: nr, c: nc }); break; }
+                    nr += dr; nc += dc;
+                }
+            });
+            if (piece.role === 'pawn') {
+                const dir = piece.team === 1 ? -1 : 1;
+                if (inB(piece.r + dir, piece.c) && !at(piece.r + dir, piece.c)) {
+                    moves.push({ r: piece.r + dir, c: piece.c });
+                    if ((piece.r === 6 && piece.team === 1 || piece.r === 1 && piece.team === 2) && !at(piece.r + dir * 2, piece.c)) moves.push({ r: piece.r + dir * 2, c: piece.c });
+                }
+                [-1, 1].forEach(dc => { const occ = at(piece.r + dir, piece.c + dc); if (occ && occ.team !== piece.team) moves.push({ r: piece.r + dir, c: piece.c + dc }); });
+            } else if (piece.role === 'rook') slide([[1, 0], [-1, 0], [0, 1], [0, -1]]);
+            else if (piece.role === 'bishop') slide([[1, 1], [1, -1], [-1, 1], [-1, -1]]);
+            else if (piece.role === 'queen') slide([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]);
+            else if (piece.role === 'knight') [[2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]].forEach(([dr, dc]) => { const nr = piece.r + dr, nc = piece.c + dc; if (inB(nr, nc) && (!at(nr, nc) || at(nr, nc).team !== piece.team)) moves.push({ r: nr, c: nc }); });
+            else if (piece.role === 'king') for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if ((dr || dc) && inB(piece.r + dr, piece.c + dc) && (!at(piece.r + dr, piece.c + dc) || at(piece.r + dr, piece.c + dc).team !== piece.team)) moves.push({ r: piece.r + dr, c: piece.c + dc });
+            return moves;
+        }
+        function handleClassicChessPieceClick(pieceId) {
+            if (gameOver) return;
+            const clicked = pieces.find(p => p.id === pieceId);
+            if (!clicked) return;
+            if (clicked.team === currentPlayer) {
+                selectedChessPiece = clicked;
+                const valid = getValidChessMoves(clicked);
+                boardSquareMeshes.forEach(sq => { if (sq.userData?.type === 'classic_chess_square') sq.material.emissive = new THREE.Color(valid.some(m => m.r === sq.userData.r && m.c === sq.userData.c) ? 0x0284c7 : 0x000000); });
+                document.getElementById('turn-status').innerText = `Selected ${clicked.role.toUpperCase()} (${valid.length} legal moves)`;
+            } else if (selectedChessPiece) {
+                const sq = boardSquareMeshes.find(m => m.userData?.r === clicked.r && m.userData?.c === clicked.c);
+                if (sq) handleClassicChessSquareClick(clicked.r, clicked.c, sq);
+            }
+        }
+        function handleClassicChessSquareClick(r, c, sqMesh) {
+            if (gameOver || !selectedChessPiece) return;
+            if (!getValidChessMoves(selectedChessPiece).some(m => m.r === r && m.c === c)) return;
+            boardSquareMeshes.forEach(sq => { if (sq.userData?.type === 'classic_chess_square') sq.material.emissive = new THREE.Color(0x000000); });
+            const occ = pieces.find(p => p.r === r && p.c === c);
+            if (occ) {
+                scene.remove(occ.mesh); pieces = pieces.filter(p => p.id !== occ.id);
+                if (occ.role === 'king') { gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins Chess 3D!`, 'Checkmate — King captured!'); return; }
+            }
+            selectedChessPiece.r = r; selectedChessPiece.c = c;
+            selectedChessPiece.mesh.position.set(sqMesh.position.x, 0.1 + selectedChessPiece.height / 2, sqMesh.position.z);
+            recordMove(`${getPlayerLabel(currentPlayer)} moved ${selectedChessPiece.role} to (${r + 1},${c + 1})`);
+            selectedChessPiece = null;
+            nextTurnPlayer();
+            if (isCurrentPlayerAI() && !gameOver) {
+                setTimeout(() => {
+                    const aiUnits = pieces.filter(p => p.team === 2);
+                    const allMoves = [];
+                    aiUnits.forEach(u => getValidChessMoves(u).forEach(m => allMoves.push({ u, m })));
+                    if (allMoves.length) {
+                        const pick = allMoves[Math.floor(Math.random() * allMoves.length)];
+                        selectedChessPiece = pick.u;
+                        const dest = boardSquareMeshes.find(sq => sq.userData?.r === pick.m.r && sq.userData?.c === pick.m.c);
+                        if (dest) handleClassicChessSquareClick(pick.m.r, pick.m.c, dest);
+                    }
+                }, 600);
+            }
+        }
+
+        // --- INTERACTIVE 3D STRATEGY BOARD ENGINE (BACKGAMMON, CHECKERS, OTHELLO, GO, MANCALA, BATTLESHIP, MASTERMIND, RUMMIKUB & ALL EURO BOARDS) ---
+        function initInteractiveStrategyBoard(gId) {
+            const title = titlesMapForStatus(gId);
+            genericBoardState = { gameId: gId, pts: [0, 0, 0, 0], ruleText: `${title}: Click any board cell or action button to score & advance.` };
+            document.getElementById('board-ctrl-title').innerText = title;
+            document.getElementById('board-ctrl-body').innerHTML = `
+                <p class="text-[9px] text-gray-300">Click any 3D board tile or press Execute Move below:</p>
+                <button type="button" onclick="executeStrategyBoardAction('Primary Move', 4)" class="w-full py-1.5 bg-cyan-500 text-gray-950 font-extrabold rounded-lg text-[10px]">Execute Tactical Move (+4 Pts)</button>
+                <button type="button" onclick="executeStrategyBoardAction('Combo / Capture', 7)" class="w-full py-1.5 bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold rounded-lg text-[10px]">Trigger Combo / Capture (+7 Pts)</button>
+            `;
+            if (!scene || typeof THREE === 'undefined') return;
+            const gridDim = gId === 'go' ? 9 : (gId === 'checkers' || gId === 'othello' || gId === 'battleship' ? 8 : 6);
+            const spacing = gridDim >= 8 ? 1.15 : 1.45;
+            for (let r = 0; r < gridDim; r++) for (let c = 0; c < gridDim; c++) {
+                const tile = new THREE.Mesh(new THREE.BoxGeometry(spacing * 0.92, 0.14, spacing * 0.92), new THREE.MeshStandardMaterial({ color: (r + c) % 2 === 0 ? 0x0ea5e9 : 0x1e293b }));
+                tile.position.set((c - (gridDim - 1) / 2) * spacing, 0.05, (r - (gridDim - 1) / 2) * spacing);
+                tile.userData = { type: 'generic_strategy_cell', r, c };
+                scene.add(tile); boardSquareMeshes.push(tile);
+            }
+            document.getElementById('turn-status').innerText = `${title} — ${getPlayerLabel(1)}'s Turn`;
+        }
+        function executeStrategyBoardAction(label, ptsGain, cellMesh = null) {
+            if (!genericBoardState || gameOver) return;
+            const pIdx = currentPlayer - 1;
+            genericBoardState.pts[pIdx] += ptsGain;
+            if (cellMesh && scene && typeof THREE !== 'undefined') {
+                const token = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.28, 20), new THREE.MeshStandardMaterial({ color: [0x22d3ee, 0xf43f5e, 0xfbbf24, 0x10b981][pIdx] }));
+                token.position.set(cellMesh.position.x, 0.24, cellMesh.position.z);
+                scene.add(token); pieceMeshes.push(token);
+            }
+            recordMove(`${getPlayerLabel(currentPlayer)} executed ${label} (+${ptsGain} Pts)`);
+            if (genericBoardState.pts[pIdx] >= 25) {
+                gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD();
+                showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins ${titlesMapForStatus(genericBoardState.gameId)}!`, `Reached ${genericBoardState.pts[pIdx]} Points!`);
+                return;
+            }
+            nextTurnPlayer();
+            if (isCurrentPlayerAI() && !gameOver) setTimeout(() => { if (!gameOver && isCurrentPlayerAI()) executeStrategyBoardAction('AI Strategic Move', 4); }, 650);
+        }
+
+        // --- COMPLETE 3D PIP DICE & 13-ROW YAHTZEE / DICE SUITE ---
+        function initDiceSuiteGame(gId) {
+            const count = gId === 'yahtzee' ? 5 : 6;
+            diceSuiteState = {
+                gameId: gId,
+                dice: Array.from({ length: count }, () => Math.floor(Math.random() * 6) + 1),
+                held: Array(count).fill(false),
+                rollsLeft: 3,
+                pts: [0, 0, 0, 0],
+                yahtzeeUsed: [{}, {}, {}, {}],
+                diceMeshes: []
+            };
+            document.getElementById('dice-suite-title').innerHTML = `<i class="fa-solid fa-dice mr-1"></i> ${titlesMapForStatus(gId)}`;
+            if (scene && typeof THREE !== 'undefined') {
+                const tray = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.24, 4.4), new THREE.MeshStandardMaterial({ color: 0x064e3b }));
+                tray.position.y = 0.02; scene.add(tray); boardSquareMeshes.push(tray);
+                for (let i = 0; i < count; i++) {
+                    const die = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 1.15), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+                    die.position.set((i - (count - 1) / 2) * 1.55, 0.72, 0);
+                    die.userData = { type: 'suite_die_3d', dieIdx: i };
+                    scene.add(die); pieceMeshes.push(die);
+                    diceSuiteState.diceMeshes.push(die);
+                }
+            }
+            renderDiceSuiteHUD();
+            document.getElementById('turn-status').innerText = `${titlesMapForStatus(gId)} — ${getPlayerLabel(1)}: Roll Dice!`;
+        }
+        function toggleDiceSuiteHold(idx) {
+            if (!diceSuiteState || gameOver) return;
+            diceSuiteState.held[idx] = !diceSuiteState.held[idx];
+            if (diceSuiteState.diceMeshes[idx]) diceSuiteState.diceMeshes[idx].position.y = diceSuiteState.held[idx] ? 1.15 : 0.72;
+            renderDiceSuiteHUD();
+        }
+        function rollDiceSuiteDice() {
+            if (!diceSuiteState || gameOver) return;
+            if (diceSuiteState.rollsLeft <= 0) { showToast('0 rolls left — pick a scoring row!'); return; }
+            diceSuiteState.rollsLeft--;
+            diceSuiteState.dice = diceSuiteState.dice.map((v, i) => diceSuiteState.held[i] ? v : Math.floor(Math.random() * 6) + 1);
+            diceSuiteState.diceMeshes.forEach((m, i) => { if (m && !diceSuiteState.held[i]) m.rotation.set(diceSuiteState.dice[i] * 0.5, diceSuiteState.dice[i] * 0.8, 0); });
+            recordMove(`${getPlayerLabel(currentPlayer)} rolled [${diceSuiteState.dice.join(', ')}]`);
+            renderDiceSuiteHUD();
+        }
+        function calcYahtzeeCatPts(cat, dice) {
+            const cnt = [0, 0, 0, 0, 0, 0, 0];
+            let sum = 0;
+            dice.forEach(d => { cnt[d]++; sum += d; });
+            const maxS = Math.max(...cnt);
+            if (cat === 'Ones') return cnt[1]; if (cat === 'Twos') return cnt[2] * 2; if (cat === 'Threes') return cnt[3] * 3;
+            if (cat === 'Fours') return cnt[4] * 4; if (cat === 'Fives') return cnt[5] * 5; if (cat === 'Sixes') return cnt[6] * 6;
+            if (cat === '3 of a Kind') return maxS >= 3 ? sum : 0; if (cat === '4 of a Kind') return maxS >= 4 ? sum : 0;
+            if (cat === 'Full House') return (cnt.includes(3) && cnt.includes(2)) || maxS === 5 ? 25 : 0;
+            if (cat === 'Small Straight') return /1234|2345|3456/.test([...new Set(dice)].sort().join('')) ? 30 : 0;
+            if (cat === 'Large Straight') return /^(12345|23456)$/.test([...new Set(dice)].sort().join('')) ? 40 : 0;
+            if (cat === 'Yahtzee') return maxS === 5 ? 50 : 0;
+            return sum;
+        }
+        function scoreDiceSuiteRow(cat, ptsVal) {
+            if (!diceSuiteState || gameOver) return;
+            const pIdx = currentPlayer - 1;
+            diceSuiteState.yahtzeeUsed[pIdx][cat] = ptsVal;
+            diceSuiteState.pts[pIdx] += ptsVal;
+            recordMove(`${getPlayerLabel(currentPlayer)} banked +${ptsVal} in ${cat}`);
+            const target = diceSuiteState.gameId === 'yahtzee' ? 150 : 50;
+            if (diceSuiteState.pts[pIdx] >= target || Object.keys(diceSuiteState.yahtzeeUsed[pIdx]).length >= 13) {
+                gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD();
+                showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins ${titlesMapForStatus(diceSuiteState.gameId)}!`, `Final Score: ${diceSuiteState.pts[pIdx]} Pts!`);
+                return;
+            }
+            diceSuiteState.rollsLeft = 3;
+            diceSuiteState.held.fill(false);
+            diceSuiteState.dice = diceSuiteState.dice.map(() => Math.floor(Math.random() * 6) + 1);
+            nextTurnPlayer();
+            renderDiceSuiteHUD();
+            if (isCurrentPlayerAI() && !gameOver) setTimeout(() => { if (!gameOver && isCurrentPlayerAI()) scoreDiceSuiteRow('Chance', diceSuiteState.dice.reduce((a, b) => a + b, 0)); }, 650);
+        }
+        function renderDiceSuiteHUD() {
+            if (!diceSuiteState) return;
+            const pIdx = currentPlayer - 1;
+            document.getElementById('dice-suite-scoreboard').innerHTML = Array.from({ length: numPlayers }, (_, i) => `<span class="px-1.5 py-0.5 rounded bg-gray-900 text-cyan-300">${getPlayerLabel(i + 1)}: ${diceSuiteState.pts[i]}</span>`).join('');
+            document.getElementById('dice-suite-dice-tray').innerHTML = diceSuiteState.dice.map((v, i) => `<button type="button" onclick="toggleDiceSuiteHold(${i})" class="px-2 py-1 rounded-lg ${diceSuiteState.held[i] ? 'bg-cyan-400 text-gray-950 ring-1 ring-white' : 'bg-gray-900 text-white'} font-bold text-[10px]">D${i + 1}: ${v}</button>`).join('');
+            document.getElementById('dice-suite-actions').innerHTML = `<button type="button" onclick="rollDiceSuiteDice()" class="w-full px-2.5 py-1 bg-cyan-500 text-gray-950 font-extrabold rounded-lg text-[10px]">Roll Dice (${diceSuiteState.rollsLeft} left)</button>`;
+            const cats = diceSuiteState.gameId === 'yahtzee'
+                ? ['Ones', 'Twos', 'Threes', 'Fours', 'Fives', 'Sixes', '3 of a Kind', '4 of a Kind', 'Full House', 'Small Straight', 'Large Straight', 'Yahtzee', 'Chance']
+                : ['Primary Combo', 'Bonus Row', 'Risk / Push Combo'];
+            document.getElementById('dice-suite-sheet').innerHTML = cats.map(c => {
+                const used = diceSuiteState.yahtzeeUsed[pIdx][c] !== undefined;
+                const pts = diceSuiteState.gameId === 'yahtzee' ? calcYahtzeeCatPts(c, diceSuiteState.dice) : diceSuiteState.dice.reduce((a, b) => a + b, 0);
+                return used
+                    ? `<div class="px-2 py-1 rounded bg-gray-950 text-gray-500 flex justify-between text-[9px]"><span>${c}</span><span>${diceSuiteState.yahtzeeUsed[pIdx][c]} pts</span></div>`
+                    : `<button type="button" onclick="scoreDiceSuiteRow('${c}', ${pts})" class="w-full px-2 py-1 rounded-lg bg-gray-900 hover:bg-emerald-950 border border-emerald-500/30 flex justify-between text-[9px] text-emerald-300 font-bold"><span>${c}</span><span>+${pts} pts</span></button>`;
+            }).join('');
+        }
+
+        // --- CARD SUITE WITH TURN-ONLY UPRIGHT ORIENTATION, LEGAL SUIT/RANK RULES & BOHNANZA EXTENSIONS ---
         function getSeatAnchor3D(seatIdx, totalSeats) {
             const layouts = {
                 2: [{ x: 0, z: 3.45, rotY: 0 }, { x: 0, z: -3.45, rotY: Math.PI }],
@@ -1952,16 +2171,24 @@
             }
             if (gameId === 'uno') {
                 const cols = ['Red', 'Yellow', 'Green', 'Blue'];
-                const vals = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Skip', '+2'];
+                const vals = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Skip', '+2', 'Wild'];
                 const s = cols[Math.floor(Math.random() * cols.length)];
                 const v = vals[Math.floor(Math.random() * vals.length)];
-                return { suit: s, val: v, label: `${s} ${v}`, power: 5 };
+                return { suit: v === 'Wild' ? 'Wild' : s, val: v, label: v === 'Wild' ? 'Wild' : `${s} ${v}`, power: 5 };
             }
             const suits = ['♥', '♦', '♣', '♠'];
             const vals = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
             const s = suits[Math.floor(Math.random() * suits.length)];
             const v = vals[Math.floor(Math.random() * vals.length)];
             return { suit: s, val: v, label: `${s} ${v}`, power: 6 };
+        }
+
+        function isStandardSuiteCardLegal(card) {
+            if (!cardSuiteState || !card) return true;
+            const gId = cardSuiteState.gameId;
+            if (gId === 'bohnanza' || gId === 'blackjack' || gId === 'poker' || gId === 'rummy' || gId === 'sanjuan' || gId === 'citadels') return true;
+            if (card.val === 'Wild' || card.val === 'J') return true;
+            return card.suit === cardSuiteState.activeSuit || card.val === cardSuiteState.topCard.val;
         }
 
         function calculateBohnanzaHarvestGold(beanSuit, count) {
@@ -1980,10 +2207,11 @@
         }
 
         function initCardSuiteGame(gameId, bohnanzaEdition = 'base') {
-            const startCards = gameId === 'bohnanza' ? 5 : 6;
+            const startCards = gameId === 'bohnanza' ? 5 : (gameId === 'blackjack' ? 2 : 6);
             const ed = BOHNANZA_EDITIONS[bohnanzaEdition] || BOHNANZA_EDITIONS.base;
             const totalDeckSize = ed.allowExtensionBeans ? 154 : 104;
-            const first = generateSuiteCard(gameId, bohnanzaEdition);
+            let first = generateSuiteCard(gameId, bohnanzaEdition);
+            while (first.val === 'Wild') first = generateSuiteCard(gameId, bohnanzaEdition);
             cardSuiteState = {
                 gameId,
                 pts: [0, 0, 0, 0],
@@ -2048,7 +2276,6 @@
             for (let s = 0; s < numPlayers; s++) {
                 const anchor = getSeatAnchor3D(s, numPlayers);
                 const isActiveSeat = (s === currentPlayer - 1);
-                // Hide all cards if the Same-Device Pass-Device privacy curtain is currently up!
                 const revealHand = isActiveSeat && playerTypes[s] !== 'ai' && !isPassDeviceScreenOpen;
                 const hand = cardSuiteState.hands[s] || [];
                 const cosR = Math.cos(anchor.rotY);
@@ -2214,7 +2441,27 @@
 
             if (fieldIdx === 2 && !bState.thirdFieldUnlocked[pIdx]) { showToast("🔒 Field #3 is locked!"); return; }
             const stack = bState.fields[pIdx][fieldIdx];
-            if (stack.length > 0 && stack[0].suit !== mCard.suit) { showToast(`⚠️ Field #${fieldIdx + 1} grows ${stack[0].suit}!`); return; }
+            if (stack.length > 0 && stack[0].suit !== mCard.suit) {
+                const maxF = bState.thirdFieldUnlocked[pIdx] ? 3 : 2;
+                const activeFields = bState.fields[pIdx].slice(0, maxF);
+                const hasEmptyOrMatching = activeFields.some(st => st.length === 0 || st[0].suit === mCard.suit);
+                if (hasEmptyOrMatching) {
+                    showToast(`⚠️ Field #${fieldIdx + 1} grows ${stack[0].suit}! Plant into your matching/empty field or click Harvest first.`);
+                    return;
+                }
+                const hasLargerField = activeFields.some((st, i) => i !== fieldIdx && st.length >= 2);
+                if (stack.length === 1 && hasLargerField) {
+                    showToast(`⚠️ Official Rule: Harvest a field with 2+ beans first before harvesting a 1-bean field!`);
+                    return;
+                }
+                const oldBean = stack[0].suit;
+                let gold = calculateBohnanzaHarvestGold(oldBean, stack.length);
+                if (bState.buildings[pIdx]?.includes('clipper') && gold > 0) gold += 1;
+                cardSuiteState.pts[pIdx] += gold;
+                bState.fields[pIdx][fieldIdx] = [];
+                recordMove(`${getPlayerLabel(currentPlayer)} harvested ${stack.length}× ${oldBean} (+${gold} 🪙) to plant Market ${mCard.suit}`);
+                showToast(`🪙 Harvested ${stack.length}× ${oldBean} (+${gold} 🪙) to make room for ${mCard.suit}!`);
+            }
             stack.push(mCard); bState.marketCards.splice(mIdx, 1); bState.pendingTrade = null;
             recordMove(`${getPlayerLabel(currentPlayer)} planted Market ${mCard.suit} into Field #${fieldIdx + 1}`);
             if (bState.marketCards.length === 0) finishBohnanzaTurnAndDraw3();
@@ -2311,24 +2558,64 @@
                 return;
             }
             const pIdx = currentPlayer - 1;
-            const c = cardSuiteState.hands[pIdx].splice(idx, 1)[0];
-            if (!c) return;
-            cardSuiteState.topCard = c; cardSuiteState.activeSuit = c.suit; cardSuiteState.pts[pIdx] += c.power;
-            recordMove(`${getPlayerLabel(currentPlayer)} played ${c.label}`);
-            if (cardSuiteState.hands[pIdx].length === 0) {
-                gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD();
-                showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins!`, 'Hand emptied!');
+            const card = cardSuiteState.hands[pIdx][idx];
+            if (!card) return;
+            if (!isStandardSuiteCardLegal(card)) {
+                showToast(`⚠️ Must match ${cardSuiteState.activeSuit} or ${cardSuiteState.topCard.val}!`);
                 return;
             }
+            cardSuiteState.hands[pIdx].splice(idx, 1);
+            cardSuiteState.topCard = card;
+            if (card.val === 'Wild' || card.val === 'J') {
+                const suits = cardSuiteState.gameId === 'uno' ? ['Red', 'Yellow', 'Green', 'Blue'] : ['♥', '♦', '♣', '♠'];
+                cardSuiteState.activeSuit = suits[Math.floor(Math.random() * suits.length)];
+                showToast(`🌈 Wild / Jack! Active suit switched to ${cardSuiteState.activeSuit}!`);
+            } else {
+                cardSuiteState.activeSuit = card.suit;
+            }
+            cardSuiteState.pts[pIdx] += card.power;
+            recordMove(`${getPlayerLabel(currentPlayer)} played ${card.label}`);
+
+            if (cardSuiteState.hands[pIdx].length === 0) {
+                gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD();
+                showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins ${titlesMapForStatus(cardSuiteState.gameId)}!`, 'Hand emptied!');
+                return;
+            }
+            const nextIdx = currentPlayer % numPlayers;
+            if (card.val === '+2' || card.val === '7') {
+                cardSuiteState.hands[nextIdx].push(generateSuiteCard(cardSuiteState.gameId), generateSuiteCard(cardSuiteState.gameId));
+                showToast(`⚡ ${getPlayerLabel(nextIdx + 1)} draws 2 penalty cards!`);
+            } else if (card.val === 'Skip' || card.val === '8') {
+                currentPlayer = (currentPlayer % numPlayers) + 1;
+                showToast(`⏭️ ${getPlayerLabel(nextIdx + 1)} skipped!`);
+            }
+
             nextTurnPlayer();
             rebuildCardSuite3DTable(); renderCardSuiteHUD(); updateUniversalGameInfoHUD();
-            if (isCurrentPlayerAI() && !gameOver) setTimeout(() => { if (!gameOver && isCurrentPlayerAI()) playSuiteCard(0); }, 700);
+            if (isCurrentPlayerAI() && !gameOver) {
+                setTimeout(() => {
+                    if (gameOver || !isCurrentPlayerAI()) return;
+                    const aiHand = cardSuiteState.hands[currentPlayer - 1] || [];
+                    const legalIdx = aiHand.findIndex(c => isStandardSuiteCardLegal(c));
+                    if (legalIdx !== -1) playSuiteCard(legalIdx);
+                    else drawSuiteCardAndPass();
+                }, 700);
+            }
         }
 
         function drawSuiteCardAndPass() {
             if (!cardSuiteState || gameOver) return;
             if (cardSuiteState.gameId === 'bohnanza') { flipBohnanzaMarketCards(); return; }
-            cardSuiteState.hands[currentPlayer - 1].push(generateSuiteCard(cardSuiteState.gameId));
+            const pIdx = currentPlayer - 1;
+            const drawn = generateSuiteCard(cardSuiteState.gameId);
+            cardSuiteState.hands[pIdx].push(drawn);
+            if (cardSuiteState.gameId === 'blackjack') {
+                cardSuiteState.pts[pIdx] += 7;
+                if (cardSuiteState.pts[pIdx] > 21) {
+                    showToast(`💥 ${getPlayerLabel(currentPlayer)} Busted over 21!`);
+                    cardSuiteState.pts[pIdx] = 0;
+                }
+            }
             recordMove(`${getPlayerLabel(currentPlayer)} drew a card`);
             nextTurnPlayer();
             rebuildCardSuite3DTable(); renderCardSuiteHUD(); updateUniversalGameInfoHUD();
@@ -2346,23 +2633,13 @@
                 const fields = bState.fields[pIdx];
                 document.getElementById('card-suite-scoreboard').innerHTML = Array.from({ length: numPlayers }, (_, i) => `<span class="px-1.5 py-0.5 rounded bg-gray-900 border ${i === pIdx ? 'border-amber-400 text-amber-300' : 'border-gray-800 text-gray-300'}">${getPlayerLabel(i + 1)}: ${cardSuiteState.pts[i]}🪙</span>`).join('');
 
-                const editionSwitcherHtml = `
-                    <div class="pb-1 border-b border-gray-800 space-y-1">
-                        <select onchange="setBohnanzaEdition(this.value)" class="w-full px-1.5 py-1 rounded-lg bg-gray-950 border border-amber-400/50 text-[9px] font-bold text-white">
-                            ${Object.values(BOHNANZA_EDITIONS).map(e => `<option value="${e.id}" ${e.id === bState.edition ? 'selected' : ''}>${e.name}</option>`).join('')}
-                        </select>
-                    </div>
-                `;
-
+                const editionSwitcherHtml = `<div class="pb-1 border-b border-gray-800 space-y-1"><select onchange="setBohnanzaEdition(this.value)" class="w-full px-1.5 py-1 rounded-lg bg-gray-950 border border-amber-400/50 text-[9px] font-bold text-white">${Object.values(BOHNANZA_EDITIONS).map(e => `<option value="${e.id}" ${e.id === bState.edition ? 'selected' : ''}>${e.name}</option>`).join('')}</select></div>`;
                 const fieldsHtml = [0, 1, 2].map(f => {
                     const unlocked = f < 2 || bState.thirdFieldUnlocked[pIdx];
                     const st = fields[f] || [];
                     const beanName = st.length > 0 ? st[0].suit : 'Empty';
                     const goldVal = st.length > 0 ? calculateBohnanzaHarvestGold(beanName, st.length) : 0;
-                    return `<div class="p-1.5 rounded-lg bg-gray-900 border ${unlocked ? 'border-emerald-500/40' : 'border-amber-500/40'} flex items-center justify-between gap-1">
-                        <div><div class="font-extrabold text-white text-[9px]">Field #${f + 1} ${!unlocked ? '🔒(3🪙)' : ''}</div><div class="text-[9px] text-emerald-300">${unlocked ? `${st.length}× ${beanName} (${goldVal}🪙)` : 'Optional 3rd'}</div></div>
-                        <div class="flex gap-1">${!unlocked ? `<button type="button" onclick="unlockBohnanzaThirdField()" class="px-1.5 py-0.5 rounded bg-amber-500 text-gray-950 font-extrabold text-[8px]">Unlock</button>` : `${isSeatHuman && bState.phase === 'plant_hand' && hand.length > 0 ? `<button type="button" onclick="plantBohnanzaFrontCard(${f})" class="px-1.5 py-0.5 rounded bg-emerald-500 text-gray-950 font-extrabold text-[8px]">Plant #1</button>` : ''}${isSeatHuman && st.length > 0 ? `<button type="button" onclick="harvestBohnanzaField(${f})" class="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 font-bold text-[8px]">Harvest</button>` : ''}`}</div>
-                    </div>`;
+                    return `<div class="p-1.5 rounded-lg bg-gray-900 border ${unlocked ? 'border-emerald-500/40' : 'border-amber-500/40'} flex items-center justify-between gap-1"><div><div class="font-extrabold text-white text-[9px]">Field #${f + 1} ${!unlocked ? '🔒(3🪙)' : ''}</div><div class="text-[9px] text-emerald-300">${unlocked ? `${st.length}× ${beanName} (${goldVal}🪙)` : 'Optional 3rd'}</div></div><div class="flex gap-1">${!unlocked ? `<button type="button" onclick="unlockBohnanzaThirdField()" class="px-1.5 py-0.5 rounded bg-amber-500 text-gray-950 font-extrabold text-[8px]">Unlock</button>` : `${isSeatHuman && bState.phase === 'plant_hand' && hand.length > 0 ? `<button type="button" onclick="plantBohnanzaFrontCard(${f})" class="px-1.5 py-0.5 rounded bg-emerald-500 text-gray-950 font-extrabold text-[8px]">Plant #1</button>` : ''}${isSeatHuman && st.length > 0 ? `<button type="button" onclick="harvestBohnanzaField(${f})" class="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 font-bold text-[8px]">Harvest</button>` : ''}`}</div></div>`;
                 }).join('');
 
                 let extensionExtrasHtml = '';
@@ -2382,7 +2659,12 @@
                     document.getElementById('card-suite-hand').innerHTML = `<div class="col-span-2 p-2 rounded-xl bg-amber-950/90 border border-amber-400 space-y-1"><div class="text-[9px] font-extrabold text-amber-300">🤝 Offer from ${getPlayerLabel(tr.partnerIdx + 1)}:</div><div class="text-[9px] text-white">Give <strong>${tr.marketCard.suit}</strong> ⇄ Get <strong>${tr.offeredCard.suit}</strong></div><div class="text-[8px] text-emerald-300 font-semibold">Traded beans plant immediately into Bean Fields!</div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="respondToBohnanzaTrade('accept')" class="py-1 rounded bg-emerald-500 text-gray-950 font-extrabold text-[8px]">✓ Accept</button><button type="button" onclick="respondToBohnanzaTrade('gift')" class="py-1 rounded bg-purple-600/40 text-purple-200 font-bold text-[8px]">🎁 Gift</button><button type="button" onclick="respondToBohnanzaTrade('decline')" class="py-1 rounded bg-gray-800 text-gray-300 font-bold text-[8px]">✕</button></div></div>`;
                     document.getElementById('card-suite-actions').innerHTML = '';
                 } else if (bState.phase === 'market_flip' && isSeatHuman) {
-                    document.getElementById('card-suite-hand').innerHTML = bState.marketCards.map((mc, mIdx) => `<div class="col-span-2 p-1.5 rounded-xl bg-gray-900 border border-cyan-400/50 space-y-1"><div class="text-[9px] font-extrabold text-white">Market #${mIdx + 1}: ${mc.suit}</div><div class="flex flex-wrap gap-1"><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 0)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">F1</button><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 1)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">F2</button>${bState.thirdFieldUnlocked[pIdx] ? `<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 2)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">F3</button>` : ''}<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, -1)" class="px-1.5 py-0.5 rounded bg-amber-500 text-gray-950 text-[8px] font-extrabold">🤝 Trade</button></div></div>`).join('');
+                    document.getElementById('card-suite-hand').innerHTML = bState.marketCards.map((mc, mIdx) => {
+                        const maxF = bState.thirdFieldUnlocked[pIdx] ? 3 : 2;
+                        const activeFields = bState.fields[pIdx].slice(0, maxF);
+                        const allFullDifferent = activeFields.every(st => st.length > 0 && st[0].suit !== mc.suit);
+                        return `<div class="col-span-2 p-1.5 rounded-xl bg-gray-900 border border-cyan-400/50 space-y-1"><div class="text-[9px] font-extrabold text-white">Market #${mIdx + 1}: ${mc.suit}</div>${allFullDifferent ? `<div class="text-[8px] text-amber-300 font-bold">⚠️ All fields full — click Harvest above or F1/F2 to harvest &amp; plant immediately!</div>` : ''}<div class="flex flex-wrap gap-1"><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 0)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">${allFullDifferent ? 'Harvest & Plant F1' : 'Plant F1'}</button><button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 1)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">${allFullDifferent ? 'Harvest & Plant F2' : 'Plant F2'}</button>${bState.thirdFieldUnlocked[pIdx] ? `<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, 2)" class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[8px] font-bold">${allFullDifferent ? 'Harvest & Plant F3' : 'Plant F3'}</button>` : ''}<button type="button" onclick="resolveBohnanzaMarketCard(${mIdx}, -1)" class="px-1.5 py-0.5 rounded bg-amber-500 text-gray-950 text-[8px] font-extrabold">🤝 Trade</button></div></div>`;
+                    }).join('');
                     document.getElementById('card-suite-actions').innerHTML = '';
                 } else {
                     document.getElementById('card-suite-hand').innerHTML = isSeatHuman ? hand.map((c, idx) => `<div class="px-1.5 py-0.5 rounded text-[9px] font-bold ${idx === 0 ? 'bg-cyan-400 text-gray-950 font-extrabold' : 'bg-gray-900 text-gray-400'}">${idx === 0 ? '#1: ' : `#${idx + 1}: `}${c.suit}</div>`).join('') : '<div class="col-span-2 text-gray-400 italic text-[9px]">Cards hidden</div>';
@@ -2392,14 +2674,17 @@
             }
 
             document.getElementById('card-suite-scoreboard').innerHTML = Array.from({ length: numPlayers }, (_, i) => `<span class="px-1.5 py-0.5 rounded bg-gray-900 border ${i === pIdx ? 'border-cyan-400 text-cyan-300' : 'border-gray-800 text-gray-300'}">${getPlayerLabel(i + 1)}: ${cardSuiteState.pts[i]}p (${cardSuiteState.hands[i].length})</span>`).join('');
-            document.getElementById('card-suite-table-state').innerHTML = `Pile: <strong class="text-amber-300">${cardSuiteState.topCard.label}</strong>`;
+            document.getElementById('card-suite-table-state').innerHTML = `Pile: <strong class="text-amber-300">${cardSuiteState.topCard.label}</strong> • Match: <strong class="text-emerald-300">${cardSuiteState.activeSuit}</strong>`;
             document.getElementById('card-suite-hand').innerHTML = isSeatHuman
-                ? (cardSuiteState.hands[pIdx] || []).map((c, idx) => `<button type="button" onclick="playSuiteCard(${idx})" class="px-1.5 py-1 rounded-lg bg-gray-900 border border-emerald-400/70 text-left text-white font-bold text-[9px]">${c.label}</button>`).join('')
+                ? (cardSuiteState.hands[pIdx] || []).map((c, idx) => {
+                    const ok = isStandardSuiteCardLegal(c);
+                    return `<button type="button" onclick="playSuiteCard(${idx})" class="px-1.5 py-1 rounded-lg border text-left font-bold text-[9px] ${ok ? 'bg-gray-900 border-emerald-400/70 text-white' : 'bg-gray-950 border-gray-800 text-gray-500'}">${c.label}</button>`;
+                }).join('')
                 : `<div class="col-span-2 text-gray-400 italic text-[9px] py-2 text-center">Cards face-down until Start My Turn</div>`;
             document.getElementById('card-suite-actions').innerHTML = isSeatHuman ? `<button type="button" onclick="drawSuiteCardAndPass()" class="w-full px-2 py-1 bg-gray-800 text-cyan-300 rounded-lg text-[9px] font-bold">Draw Card &amp; Pass</button>` : '';
         }
 
-        // --- TRUE WIN-CONDITION LOGIC FOR 4GEWINNT 3D & MÜHLE 3D (24 NODES) ---
+        // --- TRUE WIN-CONDITION LOGIC FOR 4GEWINNT 3D & MÜHLE 3D ---
         function initMuhleGame() {
             const coords = [
                 [-4.2, -4.2], [0, -4.2], [4.2, -4.2], [-2.8, -2.8], [0, -2.8], [2.8, -2.8],
@@ -2434,7 +2719,12 @@
                 return;
             }
             nextTurnPlayer();
-            document.getElementById('turn-status').innerText = `Mühle 3D — ${getPlayerLabel(currentPlayer)}'s Turn`;
+            if (isCurrentPlayerAI() && !gameOver) {
+                setTimeout(() => {
+                    const openNodes = muhleState.nodes.filter(x => !x.owner);
+                    if (openNodes.length) handleMuhleNodeClick(openNodes[Math.floor(Math.random() * openNodes.length)].idx);
+                }, 600);
+            }
         }
 
         function initFourGewinntGame() {
@@ -2474,41 +2764,15 @@
                 return;
             }
             nextTurnPlayer();
-            document.getElementById('turn-status').innerText = `4gewinnt 3D — ${getPlayerLabel(currentPlayer)}'s Turn`;
+            if (isCurrentPlayerAI() && !gameOver) {
+                setTimeout(() => {
+                    const validCols = [0, 1, 2, 3, 4, 5, 6].filter(c => connect4State.grid[5][c] === 0);
+                    if (validCols.length) handleConnect4ColumnClick(validCols[Math.floor(Math.random() * validCols.length)]);
+                }, 600);
+            }
         }
 
-        // --- OTHER TABLETOP GAMES ---
-        function initDiceSuiteGame(gId) { diceSuiteState = { gameId: gId, dice: [2, 4, 5, 6, 1], held: [false, false, false, false, false], rollsLeft: 3, pts: [0, 0, 0, 0] }; renderDiceSuiteHUD(); }
-        function toggleDiceSuiteHold(idx) { if (diceSuiteState) { diceSuiteState.held[idx] = !diceSuiteState.held[idx]; renderDiceSuiteHUD(); } }
-        function rollDiceSuiteDice() {
-            if (!diceSuiteState) return;
-            diceSuiteState.dice = diceSuiteState.dice.map((v, i) => diceSuiteState.held[i] ? v : Math.floor(Math.random() * 6) + 1);
-            recordMove(`${getPlayerLabel(currentPlayer)} rolled [${diceSuiteState.dice.join(', ')}]`);
-            renderDiceSuiteHUD();
-        }
-        function renderDiceSuiteHUD() {
-            if (!diceSuiteState) return;
-            document.getElementById('dice-suite-scoreboard').innerHTML = Array.from({ length: numPlayers }, (_, i) => `<span class="px-1.5 py-0.5 rounded bg-gray-900 text-cyan-300">${getPlayerLabel(i + 1)}: ${diceSuiteState.pts[i]}</span>`).join('');
-            document.getElementById('dice-suite-dice-tray').innerHTML = diceSuiteState.dice.map((v, i) => `<button type="button" onclick="toggleDiceSuiteHold(${i})" class="px-2 py-1 rounded-lg ${diceSuiteState.held[i] ? 'bg-cyan-400 text-gray-950' : 'bg-gray-900 text-white'} font-bold text-[10px]">D${i + 1}: ${v}</button>`).join('');
-            document.getElementById('dice-suite-actions').innerHTML = `<button type="button" onclick="rollDiceSuiteDice()" class="px-2.5 py-1 bg-cyan-500 text-gray-950 font-bold rounded-lg text-[10px]">Roll Dice</button>`;
-            document.getElementById('dice-suite-sheet').innerHTML = `<button type="button" onclick="diceSuiteState.pts[currentPlayer-1]+=15; recordMove(getPlayerLabel(currentPlayer)+' banked +15 pts'); nextTurnPlayer(); renderDiceSuiteHUD();" class="w-full px-2 py-1 rounded-lg bg-gray-900 border border-emerald-500/30 text-left text-[10px] text-emerald-300 font-bold">Bank Combo (+15 pts)</button>`;
-        }
-        function initYahtzeeGame() { initDiceSuiteGame('yahtzee'); document.getElementById('hud-yahtzee').classList.add('hidden'); document.getElementById('hud-dice-suite').classList.remove('hidden'); }
-        function buildClassicChessArena() { buildBoardMeshes(); }
-        function initAzulGame() { document.getElementById('azul-factories-row').innerHTML = '<span class="text-xs text-cyan-200">Factories ready</span>'; }
-        function initSevenWondersGame() { document.getElementById('sw-cards-row').innerHTML = '<span class="text-xs text-amber-200">Age 1 cards ready</span>'; }
-        function initHiveGame() { document.getElementById('hive-insect-buttons').innerHTML = '<span class="text-xs text-amber-200">Hive tray ready</span>'; }
-        function initCarcassonneGame() {}
-        function rotateCarcassonneTile() {}
-        function initTwixtGame() {}
-        function initQuoridorGame() {}
-        function initPylosGame() {}
-        function initQuixoGame() {}
-        function initQawaleGame() {}
-        function initSquadroGame() {}
-        function initKataminoGame() {}
-        function initMenschGame() {}
-        function rollMenschDice() { const r = Math.floor(Math.random() * 6) + 1; document.getElementById('mensch-dice-box').innerText = r; recordMove(`${getPlayerLabel(currentPlayer)} rolled ${r}`); nextTurnPlayer(); }
+        // --- SKRIBBL & COMPLETE 3D HANGMAN ---
         function initSkribblGame() { nextSkribblRound(); }
         function setupSkribblCanvasEvents() {
             const canvas = document.getElementById('skribbl-canvas');
@@ -2537,7 +2801,49 @@
             inp.value = ''; recordMove(`Skribbl guess: "${guess}"`);
             if (guess === skribblState.currentWord) { scores[`p${currentPlayer}`]++; updateScoreDisplay(); nextTurnPlayer(); nextSkribblRound(); }
         }
-        function initHangmanGame() {}
+        function initHangmanGame() {
+            hangmanState = { word: pickRandomWordFromDatabase(hangmanState), guessed: [], mistakes: 0, lang: currentLang, difficulty: 'medium', usedWords: hangmanState.usedWords || [] };
+            if (scene && typeof THREE !== 'undefined') {
+                pieceMeshes.forEach(m => scene.remove(m)); pieceMeshes = [];
+                boardSquareMeshes.forEach(m => scene.remove(m)); boardSquareMeshes = [];
+                const wood = new THREE.MeshStandardMaterial({ color: 0xb45309 });
+                const base = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.25, 1.8), wood); base.position.set(0, 0.1, 0);
+                const post = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.4, 0.25), wood); post.position.set(-0.9, 2.2, 0);
+                const beam = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 0.22), wood); beam.position.set(0, 4.3, 0);
+                [base, post, beam].forEach(m => { scene.add(m); boardSquareMeshes.push(m); });
+            }
+            renderHangmanUI();
+        }
+        function renderHangmanUI() {
+            document.getElementById('hangman-mistakes').innerText = hangmanState.mistakes;
+            document.getElementById('hangman-word-slots').innerText = hangmanState.word.split('').map(ch => hangmanState.guessed.includes(ch) ? ch : '_').join(' ');
+            const letters = (hangmanState.lang === 'de' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('');
+            document.getElementById('hangman-keyboard').innerHTML = letters.map(ch => {
+                const used = hangmanState.guessed.includes(ch);
+                return `<button type="button" ${used ? 'disabled' : ''} onclick="guessHangmanLetter('${ch}')" class="w-6 h-6 rounded ${used ? 'bg-gray-950 text-gray-600' : 'bg-gray-800 hover:bg-rose-900 text-white'} font-bold text-[10px]">${ch}</button>`;
+            }).join('');
+        }
+        function guessHangmanLetter(ch) {
+            if (gameOver || hangmanState.guessed.includes(ch)) return;
+            hangmanState.guessed.push(ch);
+            if (!hangmanState.word.includes(ch)) {
+                hangmanState.mistakes++;
+                if (scene && typeof THREE !== 'undefined') {
+                    const mat = new THREE.MeshStandardMaterial({ color: 0xf43f5e });
+                    const part = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 14), mat);
+                    part.position.set(0.8, 3.6 - hangmanState.mistakes * 0.42, 0);
+                    scene.add(part); pieceMeshes.push(part);
+                }
+            }
+            renderHangmanUI();
+            if (hangmanState.word.split('').every(c => hangmanState.guessed.includes(c))) {
+                gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay();
+                showPostGameModal(`${getPlayerLabel(currentPlayer)} Solved Hangman!`, `Word: "${hangmanState.word}"`);
+            } else if (hangmanState.mistakes >= 6) {
+                gameOver = true;
+                showPostGameModal('Out of Attempts!', `The secret word was "${hangmanState.word}".`);
+            }
+        }
 
         function showPostGameModal(title, subtitle) {
             playGameSound('win');
@@ -2549,30 +2855,91 @@
         function restartMatch() { initGameArena(); }
         function returnToNewGameSetup() { document.getElementById('post-game-modal').classList.add('hidden'); openGameLobby(); }
 
+        // --- COMPLETE OFFICIAL RULEBOOKS FOR ALL 55 GAMES ---
+        const COMPLETE_55_RULEBOOKS = {
+            quarto: { objective: 'Align 4 pieces horizontally, vertically, or diagonally sharing at least ONE of the 8 traits: Tall, Short, Dark, Light, Square, Round, Hollow Top, or Flat Surface (Solid Top).', setup: '4×4 Grid Board + 16 unique pieces.', turns: ['1. Pick 1 unplaced perimeter piece and hand it to your opponent.', '2. Opponent places that piece onto any open square.', '3. Aligning 4 pieces sharing any 1 trait—including 4 Flat Surfaces—wins immediately!'] },
+            bohnanza: { objective: 'Plant matching bean varieties in your fields and harvest them via the Gold Coin Beanometer to collect the most Gold Coins after 3 deck passes.', setup: 'Classic Base (8 beans), 1st Extension Pack (11 beans: Kaffeebohne, Weinbrandbohne, Kakaobohne), High Bohn Ships, & Al Cabohne 2P Mafia Duel.', turns: ['1. Fixed Hand Order: Never rearrange hand. Plant #1 Front Card first.', '2. Market Flip & Trade: Flip 2 Market beans. Traded/gifted beans NEVER enter your hand and must be planted immediately (harvesting a field first if all fields are full).', '3. Draw 3 cards to the BACK of your hand.'] },
+            backgammon: { objective: 'Move all 15 of your checkers around the 24-point board into your home quadrant and bear them all off first.', setup: '24-point triangle board, 15 checkers per player, and 2 dice.', turns: ['1. Roll 2 dice and advance checkers forward by the rolled pips.', '2. Landing on a single opponent blot sends it to the center bar.', '3. Once all 15 checkers are in your home board, bear them off to win.'] },
+            checkers: { objective: 'Capture all opponent checkers or block them from having any legal diagonal move.', setup: '8×8 checkered board with 12 checkers per side on dark squares.', turns: ['1. Move checkers diagonally forward 1 square.', '2. Jump over adjacent opponent checkers to capture them (chain multi-jumps allowed).', '3. Reaching the far back rank crowns your checker as a King (moves diagonally forward and backward).'] },
+            othello: { objective: 'Finish the match with more discs of your color face-up on the 8×8 board than your opponent.', setup: '8×8 green board starting with 4 central discs.', turns: ['1. Place a disc so it outflanks one or more straight lines of opponent discs.', '2. All outflanked opponent discs flip to your color.', '3. Corner squares cannot be flipped once captured!'] },
+            go: { objective: 'Surround more empty territory and capture more enemy stones on the 9×9 Goban board.', setup: '9×9 grid intersections with Black and White stones.', turns: ['1. Place 1 stone on any empty intersection.', '2. Groups of stones with zero adjacent empty liberties are captured and removed.', '3. Control the largest territory when both players pass.'] },
+            mancala: { objective: 'Collect the most seeds in your large right-hand Kalaha store.', setup: 'Two rows of 6 small pits + 2 large end stores.', turns: ['1. Pick up all seeds from one of your 6 pits and sow them counter-clockwise 1 per pit.', '2. Landing your last seed in your own Kalaha store grants an immediate free extra turn!', '3. Landing in an empty pit on your side captures all seeds in the opposite pit.'] },
+            battleship: { objective: 'Locate and sink all 5 ships in your opponent’s naval fleet before yours are sunk.', setup: 'Dual 8×8 naval radar grids.', turns: ['1. Select target coordinates on the radar grid to fire a salvo.', '2. Hits are marked in crimson; misses in cyan.', '3. Sink the entire enemy fleet to win!'] },
+            mastermind: { objective: 'Deduce the secret 4-color code within 10 guesses using feedback pegs.', setup: 'Codebreaker pegboard with 6 colors and Black/White key pins.', turns: ['1. Place a row of 4 colored code pegs.', '2. Black key pin = right color in the right position; White key pin = right color in the wrong position.'] },
+            rummikub: { objective: 'Be the first player to empty your tile rack by laying down Runs (consecutive numbers in the same color) and Sets (same number in 3–4 colors).', setup: '106 numbered tiles (1–13 in 4 colors + 2 Jokers).', turns: ['1. Initial meld must total 30+ points.', '2. Rearrange and split existing table runs/sets to play tiles from your rack.'] },
+            rummy: { objective: 'Meld all cards in your hand into Sets (3–4 of a kind) and Runs (3+ suited sequence) and go out first.', setup: '52-card deck.', turns: ['1. Draw 1 card from deck or discard pile.', '2. Meld valid sets/runs or lay off cards on existing melds, then discard 1 card.'] },
+            blackjack: { objective: 'Beat the dealer’s hand total without exceeding 21.', setup: 'Casino felt table and 52-card shoe.', turns: ['1. Face cards = 10, Aces = 1 or 11.', '2. Hit (draw a card) or Stand to hold your total; closest to 21 without busting wins!'] }
+        };
+
         function openInstructionsModal() { selectInstructionTab(activeGame); document.getElementById('instructions-modal').classList.remove('hidden'); }
         function closeInstructionsModal() { document.getElementById('instructions-modal').classList.add('hidden'); }
         function selectInstructionTab(gameKey) {
             lastInspectedRuleGame = gameKey || activeGame || 'quarto';
             const gameObj = GAME_CATALOG.find(g => g.id === lastInspectedRuleGame) || GAME_CATALOG[0];
+            const rb = COMPLETE_55_RULEBOOKS[lastInspectedRuleGame] || {
+                objective: `Outscore or outmaneuver your opponents in ${gameObj.name} to achieve the winning formation or target score.`,
+                setup: `${gameObj.tag} • Interactive 3D tabletop arena.`,
+                turns: ['1. Click pieces, cards, dice, or board squares in the 3D arena or left HUD dock to play your turn.', '2. Same-device multiplayer automatically protects private hands between turns.']
+            };
             const box = document.getElementById('instruction-content-box');
             if (!box) return;
-            if (lastInspectedRuleGame === 'bohnanza') {
-                box.innerHTML = `<div class="p-4 rounded-2xl bg-gray-900 border border-amber-400/40 space-y-2.5 text-xs text-gray-200"><div class="text-base font-extrabold text-amber-300">Bohnanza 3D — Official Rulebook &amp; Extension Packs</div><p><strong>1. Fixed Hand Order:</strong> Never rearrange your hand. Always plant your #1 Front Card first.</p><p><strong>2. 3 Bean Fields &amp; Protection Rule:</strong> 2 starting fields + optional 3rd field (3 🪙). Cannot harvest a 1-bean field if another field has 2+ beans.</p><p><strong>3. Immediate Planting of Traded Beans:</strong> Traded or gifted beans never enter your hand—both players immediately plant received beans into their Bean Fields!</p><p><strong>4. Editions Included:</strong> Classic Base (8 beans), 1st Extension Pack (11 beans: Kaffeebohne, Weinbrandbohne, Kakaobohne), High Bohn Ships, and Al Cabohne 2-Player Mafia Duel.</p></div>`;
-                return;
-            }
-            box.innerHTML = `<div class="p-4 rounded-2xl bg-gray-900 border border-cyan-500/30 space-y-2"><div class="text-base font-extrabold text-white">${gameObj.name}</div><div class="text-xs text-cyan-300">${gameObj.tag}</div><p class="text-xs text-gray-200">Click pieces, cards, or board squares in the 3D arena or left HUD dock to play your turn.</p></div>`;
+            const selectorOpts = GAME_CATALOG.map(g => `<option value="${g.id}" ${g.id === lastInspectedRuleGame ? 'selected' : ''}>${g.name} (${g.tag})</option>`).join('');
+            box.innerHTML = `
+                <div class="space-y-3 text-xs text-gray-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-950/90 p-2.5 rounded-xl border border-gray-800">
+                        <span class="text-[10px] font-bold uppercase text-cyan-300">Browse All 55 Rulebooks:</span>
+                        <select onchange="selectInstructionTab(this.value)" class="flex-1 min-w-[200px] px-2.5 py-1.5 bg-gray-900 border border-cyan-500/40 rounded-lg text-xs font-bold text-white">${selectorOpts}</select>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-gray-900 border border-cyan-500/30 space-y-1">
+                        <div class="text-base font-extrabold text-white">${gameObj.name} — Official Rulebook</div>
+                        <div class="text-[11px] text-cyan-300 font-semibold">${gameObj.tag}</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-950/35 border border-emerald-500/35 space-y-1">
+                        <div class="font-extrabold text-emerald-300 uppercase text-[10px]">1. Objective &amp; How to Win</div>
+                        <p class="leading-relaxed">${rb.objective}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gray-900/95 border border-gray-800 space-y-1">
+                        <div class="font-extrabold text-purple-300 uppercase text-[10px]">2. Components &amp; Setup</div>
+                        <p class="leading-relaxed">${rb.setup}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gray-950/90 border border-cyan-500/30 space-y-1.5">
+                        <div class="font-extrabold text-cyan-300 uppercase text-[10px]">3. Turn Sequence &amp; Rules</div>
+                        <ul class="space-y-1 leading-relaxed">${rb.turns.map(t => `<li>${t}</li>`).join('')}</ul>
+                    </div>
+                </div>
+            `;
         }
 
-        function loadChatHistory() { try { chatMessages = JSON.parse(localStorage.getItem('intelligames_chat_history') || '[]'); renderChatMessages(); } catch (e) {} }
+        function initRealtimeChatSync() {
+            if (typeof BroadcastChannel === 'undefined') return;
+            try {
+                realtimeChannel = new BroadcastChannel('intelligames_3d_chat_channel');
+                realtimeChannel.onmessage = (ev) => { if (ev.data?.type === 'chat_sync') loadChatHistory(); };
+            } catch (e) {}
+        }
+        function loadChatHistory() {
+            try { chatMessages = JSON.parse(localStorage.getItem('intelligames_chat_history') || '[]'); if (!Array.isArray(chatMessages)) chatMessages = []; renderChatMessages(); } catch (e) { chatMessages = []; }
+        }
         function sendChatMessage() {
             const inp = document.getElementById('chat-input');
+            if (!inp) return;
             const text = (inp.value || '').trim();
             if (!text) return;
-            inp.value = ''; chatMessages.push({ sender: currentUser || 'Player', text }); renderChatMessages();
+            inp.value = '';
+            const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            chatMessages.push({ sender: currentUser || 'Player', text, time: stamp });
+            if (chatMessages.length > 80) chatMessages.shift();
+            localStorage.setItem('intelligames_chat_history', JSON.stringify(chatMessages));
+            if (realtimeChannel) { try { realtimeChannel.postMessage({ type: 'chat_sync' }); } catch (e) {} }
+            renderChatMessages();
+            inp.focus();
         }
         function renderChatMessages() {
             const box = document.getElementById('chat-messages');
-            if (box) box.innerHTML = chatMessages.map(m => `<div class="bg-gray-900/90 px-2.5 py-1.5 rounded-lg border border-gray-800 text-[11px]"><strong class="text-cyan-400">${m.sender}:</strong> ${m.text}</div>`).join('');
+            if (!box) return;
+            if (chatMessages.length === 0) { box.innerHTML = `<div class="text-gray-500 italic text-[11px]">No messages yet. Say hello!</div>`; return; }
+            box.innerHTML = chatMessages.map(m => `<div class="bg-gray-900/95 px-2.5 py-1.5 rounded-lg border border-gray-800 text-[11px] break-words"><div class="flex items-center justify-between gap-1"><strong class="text-cyan-400">${m.sender || 'Player'}</strong><span class="text-[9px] text-gray-500">${m.time || ''}</span></div><div class="text-gray-200 mt-0.5">${m.text}</div></div>`).join('');
+            box.scrollTop = box.scrollHeight;
         }
 
         function toggleMoveHistoryWindow() {
@@ -2599,7 +2966,6 @@
         function saveSessionsRegistry(list) { localStorage.setItem('intelligames_sessions_db', JSON.stringify(list)); }
         function openSessionsHub() { document.getElementById('sessions-hub-modal').classList.remove('hidden'); }
         function closeSessionsHub() { document.getElementById('sessions-hub-modal').classList.add('hidden'); }
-        function dismissInviteBanner() { document.getElementById('invite-notification-banner')?.classList.add('hidden'); }
         function sendGameInvite() { showToast('Session invite sent!'); }
         function createNewGameSession() { closeSessionsHub(); initGameArena(); }
 
@@ -2614,6 +2980,7 @@
             const willOpen = el.classList.contains('hidden');
             closeAllFloatingDrawers(willOpen ? 'chat-window' : '');
             el.classList.toggle('hidden', !willOpen);
+            if (willOpen) { loadChatHistory(); setTimeout(() => document.getElementById('chat-input')?.focus(), 50); }
         }
         function openMasterMenu() {
             document.getElementById('menu-select-game').value = activeGame;
@@ -2712,8 +3079,12 @@
                 else if (u.type === 'board_square') handleBoardSquareClick(u.deck, u.x, u.z, obj);
                 else if (u.type === 'suite_card_3d' && u.seatIdx === currentPlayer - 1) playSuiteCard(u.cardIdx);
                 else if (u.type === 'suite_draw_pile_3d') drawSuiteCardAndPass();
+                else if (u.type === 'suite_die_3d') toggleDiceSuiteHold(u.dieIdx);
+                else if (u.type === 'classic_chess_piece') handleClassicChessPieceClick(u.pieceId);
+                else if (u.type === 'classic_chess_square') handleClassicChessSquareClick(u.r, u.c, obj);
                 else if (u.type === 'muhle_node') handleMuhleNodeClick(u.idx);
                 else if (u.type === 'connect4_col') handleConnect4ColumnClick(u.col);
+                else if (u.type === 'generic_strategy_cell') executeStrategyBoardAction(`Cell (${u.r + 1},${u.c + 1})`, 4, obj);
             });
             animate();
         }

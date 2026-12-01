@@ -1769,11 +1769,16 @@
                 floatingPieceMesh = new THREE.Group();
                 const pMat = new THREE.MeshStandardMaterial({ color: p.dark ? pal.piece2 : pal.piece1, emissive: 0x22d3ee, emissiveIntensity: 0.75 });
                 floatingPieceMesh.add(p.square ? new THREE.Mesh(new THREE.BoxGeometry(0.85, height, 0.85), pMat) : new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, height, 32), pMat));
+                if (p.hollow) {
+                    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 20), new THREE.MeshBasicMaterial({ color: 0x030712 }));
+                    hole.position.y = height / 2 + 0.02;
+                    floatingPieceMesh.add(hole);
+                }
                 floatingPieceMesh.position.set(0, 4.5, 0); scene.add(floatingPieceMesh);
             }
             const giver = getPlayerLabel(currentPlayer);
             currentPlayer = currentPlayer === 1 ? 2 : 1; quartoPhase = 'place_piece';
-            recordMove(`${giver} handed Piece #${id} to ${getPlayerLabel(currentPlayer)}`);
+            recordMove(`${giver} handed Piece #${id} (${p.hollow ? 'Hollow' : 'Flat Top'}) to ${getPlayerLabel(currentPlayer)}`);
             document.getElementById('turn-status').innerText = `${getPlayerLabel(currentPlayer)}: Tap an open board square to place Piece #${id}!`;
             updateUniversalGameInfoHUD();
             if (isCurrentPlayerAI() && !gameOver) setTimeout(triggerQuartoAIPlacement, 850);
@@ -1805,6 +1810,11 @@
             recordMove(`${getPlayerLabel(currentPlayer)} placed Piece #${placedId} at (${x + 1}, ${z + 1})`);
             const winTrait = checkQuartoWin();
             if (winTrait) { gameOver = true; scores[`p${currentPlayer}`]++; updateScoreDisplay(); updateUniversalGameInfoHUD(); showPostGameModal(`${getPlayerLabel(currentPlayer)} Wins Quarto 3D!`, `4-in-a-row matching attribute: ${winTrait}!`); return; }
+            if (pieces.every(p => p.placed)) {
+                gameOver = true; updateUniversalGameInfoHUD();
+                showPostGameModal('Quarto 3D Draw!', 'All 16 pieces placed with no 4-in-a-row match.');
+                return;
+            }
             quartoPhase = 'pick_for_opponent';
             document.getElementById('turn-status').innerText = `${getPlayerLabel(currentPlayer)}: Pick a perimeter piece for ${getPlayerLabel(currentPlayer === 1 ? 2 : 1)}!`;
             updateUniversalGameInfoHUD();

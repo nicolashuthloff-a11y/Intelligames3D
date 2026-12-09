@@ -1,0 +1,16 @@
+{
+     "name": "Intelligames 3D",
+     "short_name": "Intelligames",
+     "start_url": "./index.html",
+     "display": "fullscreen",
+     "orientation": "landscape",
+     "background_color": "#030712",
+     "theme_color": "#030712",
+     "icons": [
+       {
+         "src": "https://cdn-icons-png.flaticon.com/512/808/808439.png",
+         "sizes": "512x512",
+         "type": "image/png"
+       }
+     ]
+   }
